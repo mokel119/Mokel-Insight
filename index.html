@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokel Data and Analytics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Fraunces:ital,wght@0,600;1,600&display=swap">
+<style>
+:root{--bg:#f6f1ff;--card:#fff;--ink:#1c0f36;--mute:#655f7a;--line:#ddd2f3;--blue:#5f35b5;--gold:#ffb547;--bad:#a12622;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#130b25;--card:#22163d;--ink:#f3eeff;--mute:#bdb3d6;--line:#3b2c60;--blue:#b79bff;--bad:#ff9d98;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.25rem}
+h1{font:600 1.6rem/1.2 Georgia,serif;margin:.5rem 0}
+h2{font:700 1.25rem Georgia,serif;margin:2rem 0 .5rem}
+p{color:var(--mute)}
+.brand{font-weight:700;border-bottom:4px solid var(--gold);display:inline-block}
+.btn{display:inline-block;background:var(--blue);color:var(--bg);border:0;border-radius:6px;padding:.8rem 1.1rem;font:600 1rem system-ui;cursor:pointer;margin:0 .5rem .5rem 0}
+.btn.alt{background:none;color:var(--blue);border:2px solid var(--blue)}
+input[type=file]{position:absolute;opacity:0;width:1px}
+input:focus+label,.btn:focus-visible{outline:3px solid var(--gold)}
+.scroll{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;font-size:.85rem;width:100%}
+td,th{padding:.4rem .6rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.var{background:var(--card);border-left:4px solid var(--gold);padding:.75rem;margin-bottom:.75rem}
+.var div{display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.var strong{overflow-wrap:anywhere}
+select{font:inherit;padding:.4rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.var p{margin:.5rem 0 0;font-size:.9rem}
+.var pre,#result{white-space:pre-wrap;overflow-wrap:anywhere}
+#msg{color:var(--bad);font-weight:600}
+[hidden]{display:none}
+header{background:#1c0f36;color:#fff;position:sticky;top:0;z-index:2}
+header nav,footer{max-width:46rem;margin:auto;padding:.6rem 1.25rem;display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+header a{color:#fff;text-decoration:none;font-size:.9rem}
+header b{margin-right:auto;font:700 1.1rem Georgia,serif;border-bottom:3px solid var(--gold)}
+.art{width:100%;display:block;background:#1c0f36;border-radius:4px 40px 4px 4px;margin:1rem 0}
+.feature{border-top:1px solid var(--line);padding:.9rem 0;display:flex;gap:1rem;align-items:flex-start}
+.feature svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--blue);stroke-width:2.5}
+.feature p{margin:.2rem 0}
+.field{display:block;margin:.8rem 0;font-weight:600}
+.field input,.field textarea{display:block;width:100%;margin-top:.3rem;padding:.75rem;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+#splash{position:fixed;inset:0;background:#1c0f36;color:#fff;display:grid;place-content:center;z-index:5;font:700 1.6rem Georgia,serif;text-align:center}
+#splash i{display:block;height:4px;background:var(--gold);margin-top:.6rem;animation:grow .9s ease-out}
+@keyframes grow{from{width:0}}
+@media(prefers-reduced-motion:reduce){#splash i{animation:none}}
+.btn{border-radius:40px}
+.hero{background:#1c0f36;color:#fff;margin:-1.25rem -1.25rem 1.25rem;padding-top:1.5rem}
+.hero div{padding:0 1.25rem}.hero p{color:#d9cef2}.hero svg{display:block;width:100%}
+.hero .btn{background:var(--gold);color:#1c0f36}.hero .btn.alt{background:none;color:#fff;border-color:#8a73bd}
+.tick{list-style:none;padding:0}.tick li{background:var(--card);border-radius:14px;padding:.9rem;margin-bottom:.6rem;font-weight:700}
+.tick li::before{content:"✓";color:var(--blue);margin-right:.7rem}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;margin:.7rem 0}
+.plan.on{border:2px solid var(--blue)}.plan p{margin:.3rem 0}
+section[id]:not([data-view]){scroll-margin-top:72px}
+header.bar{background:#fff;color:#1c0f36;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;border-bottom:1px solid #e9e5f5;z-index:4}
+.bar .logo{display:flex;gap:.6rem;align-items:center;color:#1c0f36;font-weight:800;font-size:1.15rem}
+.logo i{font-style:normal;color:#fff;background:#5f35b5;border-radius:10px;width:36px;height:36px;display:grid;place-content:center}
+.bar details{position:relative}.bar summary{list-style:none;width:44px;height:44px;display:grid;place-content:center;font-size:1.6rem;cursor:pointer}
+.bar summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;top:52px;width:220px;background:#fff;border-radius:14px;box-shadow:0 16px 40px rgba(28,15,54,.25);padding:.4rem 0}
+.bar .menu a{display:block;padding:.8rem 1.2rem;color:#1c0f36;font-weight:700;font-size:.95rem;border-bottom:1px solid #f0ecfa}
+.welcome{background:linear-gradient(135deg,#1c0f36,#5f35b5);color:#fff;border-radius:22px;padding:1.3rem}.welcome p{color:#ded3f7}.welcome .btn{background:#ffb547;color:#1c0f36;margin:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tiles>*{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:.9rem;font:700 .95rem Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.tiles span{display:block;font-size:1.5rem}
+details.plan summary{font-weight:700;cursor:pointer}
+.bar .right{display:flex;align-items:center;gap:.4rem}
+.bar .book{color:#5f35b5;border:1.5px solid #5f35b5;border-radius:30px;padding:.6rem .85rem;font-weight:800;font-size:.8rem;white-space:nowrap}
+#result{overflow-x:auto;white-space:pre;font:.8rem/1.6 ui-monospace,monospace}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 .8rem}
+.fab{position:fixed;right:14px;z-index:6;border:0;border-radius:30px;padding:.75rem 1rem;font:800 .85rem Manrope,system-ui,sans-serif;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#wa{bottom:76px;background:#0b6b4f}#open{bottom:20px;background:#5f35b5}
+#chat{position:fixed;right:10px;left:10px;bottom:130px;max-width:24rem;margin-left:auto;height:60vh;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;z-index:7;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+#chat[hidden]{display:none}#chat header{display:flex;justify-content:space-between;padding:.7rem 1rem;font-weight:800;position:static;background:none;color:var(--ink)}
+#log{flex:1;overflow-y:auto;padding:0 .8rem}.msg{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:.6rem .8rem;margin:.4rem 2rem .4rem 0;font-size:.88rem}.msg.me{margin:.4rem 0 .4rem 2rem;border:1px solid var(--blue)}
+#ask{display:flex;gap:.4rem;padding:.6rem;align-items:center}#q{flex:1;min-width:0;padding:.6rem;font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#chart{background:#fff;border-radius:12px}
+@media print{header,.fab,#chat,footer,.btn,select,#preview,#vars{display:none!important}}
+</style>
+</head>
+<body>
+<button type="button" class="fab" id="wa">WhatsApp</button><button type="button" class="fab" id="open">Assistant</button>
+<div id="chat" role="dialog" aria-label="Mokel Assistant" hidden><header>Mokel Assistant<button type="button" id="shut" aria-label="Close">✕</button></header><div id="log" aria-live="polite"></div>
+<form id="ask"><label for="cfile" aria-label="Attach data" style="font-size:1.4rem;cursor:pointer">📎</label><input type="file" id="cfile" accept=".csv,.xlsx,.xls" hidden><input id="q" placeholder="Type your question" aria-label="Your question"><button class="btn" style="margin:0">Send</button></form></div>
+<div id="splash"><div>Mokel<br>Data and Analytics<i></i></div></div>
+<header class="bar"><a class="logo" href="#home"><i>M</i>MOKEL</a><div class="right"><a class="book" href="#sessions">Book a session</a><details><summary aria-label="Menu">☰</summary><div class="menu"><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a><a href="#sessions">Book a session</a><a href="#login" id="account">Log in</a></div></details></div></header>
+<div data-view="home" style="background:#FFFFFF;color:#1C0F36"><section style="background:linear-gradient(#1C0F36,#35205F);color:#FFFFFF"><div style="padding:48px 24px 0;display:flex;flex-direction:column;gap:20px"><div style="color:#FFB547;font-size:12px;font-weight:800;letter-spacing:.24em">DATA · CLARITY · DECISIONS</div><h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:34px;line-height:1.02;letter-spacing:-.025em">Every number<br>has a <em style="color:#FFB547">story.</em></h1><p style="margin:0;line-height:1.75;color:#D9CEF2">We help students, researchers and organisations read theirs with confidence.</p><a href="#login" style="display:block;text-align:center;padding:17px;border-radius:40px;border:1px solid #FFB547;background:#FFB547;color:#1C0F36;font-weight:800;text-decoration:none">Log in</a><a href="#register" style="display:block;text-align:center;padding:17px;border-radius:40px;border:1px solid #7C68A8;background:transparent;color:#FFFFFF;font-weight:800;text-decoration:none">Register</a></div><svg role="img" aria-label="Bell curves layered like hills under a setting sun" viewBox="0 0 390 330" style="display:block;width:100%"><circle cx="280" cy="112" r="66" fill="#FFB547"/><circle cx="280" cy="112" r="86" fill="none" stroke="#FFB547" stroke-opacity=".35"/><circle cx="280" cy="112" r="108" fill="none" stroke="#FFB547" stroke-opacity=".15" stroke-dasharray="2 8"/><g fill="#FFFFFF"><circle cx="34" cy="70" r="2"/><circle cx="70" cy="112" r="3"/><circle cx="112" cy="58" r="2"/><circle cx="158" cy="92" r="2"/><circle cx="214" cy="40" r="3"/><circle cx="352" cy="142" r="2"/><circle cx="322" cy="36" r="2"/><circle cx="56" cy="170" r="2"/></g><path d="M0 270C40 270 75 120 130 120S220 270 390 270V330H0Z" fill="#7A4BD0"/><path d="M0 292C182 292 217 164 272 164S362 292 390 292V330H0Z" fill="#FF7A66"/><path d="M0 312C80 312 115 202 170 202S260 312 390 312V330H0Z" fill="#3B2170"/><path d="M0 312C80 312 115 202 170 202S260 312 390 312" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><path d="M170 202V330" stroke="#FFFFFF" stroke-dasharray="3 6"/><text x="180" y="228" fill="#FFFFFF" font-size="16" font-style="italic">μ</text><path d="M0 330C160 330 195 282 250 282S340 330 390 330V330H0Z" fill="#F6F1FF"/></svg></section><section id="services" style="padding:40px 22px;background:#F6F1FF"><h2 style="margin:0 0 20px;font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.2;color:#1C0F36">What we do</h2><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Analyse your data</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">The right test, clearly explained.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Use Mokel Insight</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Upload, run and download results.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Learn statistics</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Practical, hands-on training.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Get expert advice</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Support for surveys and research.</span></div></li></ul></section><section id="how" style="padding:60px 22px;background:#1C0F36;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#B99CF5;text-align:center">HOW IT WORKS</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#FFFFFF">From question to answer</h2><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">01</div><h3 style="margin:10px 0 6px">Tell us your question</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">What do you want to find out?</p></div><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">02</div><h3 style="margin:10px 0 6px">Share your data</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">We check every variable first.</p></div><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">03</div><h3 style="margin:10px 0 6px">Get clear results</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">Tables, charts and plain explanations.</p></div><svg aria-hidden="true" viewBox="0 0 390 90" style="display:block;width:100%"><path d="M0 80C90 80 120 8 195 8S300 80 390 80" fill="none" stroke="#8B63D6" stroke-width="2"/><path d="M0 88C110 88 140 34 215 34S310 70 390 62" fill="none" stroke="#8B63D6" stroke-width="2" stroke-dasharray="3 7"/><g fill="#8B63D6"><circle cx="70" cy="56" r="5"/><circle cx="130" cy="30" r="3"/><circle cx="195" cy="8" r="7"/><circle cx="268" cy="44" r="4"/><circle cx="330" cy="72" r="5"/></g></svg></section><section id="plans" style="padding:60px 22px;background:#FFFFFF;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#7443C9;text-align:center">FLEXIBLE PACKAGES</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#231542">Choose the support you need</h2><div style="border:1px solid #E7E2F4;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Normal</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Essential analysis</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Data checks</li><li>Descriptive statistics</li><li>Summary report</li></ul></div><div style="border:2px solid #7443C9;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Medium</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Deeper answers</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Everything in Normal</li><li>Hypothesis tests and charts</li><li>One review session</li></ul></div><div style="border:1px solid #E7E2F4;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Premium</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Full research support</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Everything in Medium</li><li>Advanced modelling</li><li>Guidance on presenting findings</li></ul></div></section><section id="about" style="padding:60px 22px;background:#FFFFFF;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#7443C9;text-align:center">ABOUT MOKEL</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#231542">Clear analysis, honest answers</h2><p style="margin:0;text-align:center;line-height:1.75;color:#655F7A">We turn research and organisational data into clear, dependable answers.</p><div style="background:linear-gradient(135deg,#5F35B5,#38206F);border-radius:30px;padding:34px 26px;color:#FFFFFF;display:flex;flex-direction:column;gap:16px;margin-top:24px"><h2 style="margin:0;font-size:22px;line-height:1.15">Bring your data. Leave with understanding.</h2><a href="#sessions" style="display:block;text-align:center;padding:16px;border-radius:14px;border:1px solid #FFFFFF;background:#FFFFFF;color:#5F35B5;font-weight:800;text-decoration:none">Book a session</a></div></section><p style="text-align:center;padding:0 1rem"><a href="#privacy">Privacy notice</a> · <a href="#feedback">Send feedback</a></p><footer id="contact" style="background:#1D1430;color:#CFC6E6;padding:36px 22px;line-height:2;font-size:14px"><strong style="color:#FFFFFF">MOKEL DATA AND ANALYTICS</strong><br>Email: hello@mokel.example<br>Phone: +234 000 000 0000<br>Address: Nigeria<div style="border-top:1px solid #4A3D6B;margin-top:16px;padding-top:12px">© 2026 Mokel Data and Analytics. All rights reserved.</div></footer></div>
+<main>
+<section data-view="register" hidden><h1>Create your account</h1><p>Start on the Free plan.</p>
+<form id="reg"><label class="field">Full name<input id="rname" required autocomplete="name"></label>
+<label class="field">Email<input id="remail" type="email" required autocomplete="email"></label>
+<label class="field">Password<input id="rpass" type="password" minlength="8" required autocomplete="new-password"></label>
+<button class="btn">Register</button></form><p>Preview only: your password is not saved or checked yet. Already registered? <a href="#login">Log in</a></p></section>
+<section data-view="login" hidden><h1>Welcome back</h1>
+<form id="login"><label class="field">Email<input id="lemail" type="email" required autocomplete="email"></label>
+<label class="field">Password<input id="lpass" type="password" required autocomplete="current-password"></label>
+<button class="btn">Log in</button><p id="lmsg" role="alert"></p></form><p>New here? <a href="#register">Register</a></p></section>
+<section data-view="dash" hidden>
+<div class="welcome"><h1 id="hello"></h1><p>Your research workspace is ready.</p><a class="btn" href="#lab">Start an analysis</a></div>
+<div id="stat" class="tiles" style="margin-top:.7rem"><div><span id="count">0</span>Analyses run</div><div><span>Free</span>Your plan</div></div>
+<h2>Quick actions</h2><div class="tiles"><a href="#lab"><span aria-hidden="true">📊</span>New analysis</a><button id="try"><span aria-hidden="true">🧪</span>Practise with sample data</button><a href="#sessions"><span aria-hidden="true">📅</span>Book a session</a><button onclick="document.getElementById('guide').scrollIntoView()"><span aria-hidden="true">🧭</span>Which test do I need?</button></div>
+<h2>Recent analyses</h2><div id="history"></div>
+<h2 id="guide">Which test do I need?</h2><details class="plan"><summary>I want to summarise one variable</summary><p>Numbers: mean, median and standard deviation. Categories: counts and percentages.</p></details><details class="plan"><summary>I want to compare two groups</summary><p>Welch t-test for numeric outcomes. Mann-Whitney U for ordinal ones.</p></details><details class="plan"><summary>I want to compare three or more groups</summary><p>One-way ANOVA for numeric outcomes. Kruskal-Wallis for ordinal ones.</p></details><details class="plan"><summary>I want to study a relationship</summary><p>Pearson for two numeric variables, Spearman for ordinal ones, chi-square for two categorical variables.</p></details>
+<h2>Our analyses</h2><details class="plan" open><summary>Free plan</summary><ul><li>Descriptive statistics</li><li>Simple linear regression</li><li>One-way ANOVA</li><li>Multiple regression</li><li>Two-way ANOVA</li><li>Bayesian basics</li></ul></details><details class="plan"><summary>🔒 Normal plan</summary><ul><li>Two-group tests (Welch, Mann-Whitney)</li><li>Chi-square test</li><li>Correlation</li><li>Paired t-test</li><li>Logistic regression</li></ul></details><details class="plan"><summary>🔒 Medium plan</summary><ul><li>ANCOVA and repeated measures</li><li>Factorial and split-plot designs</li><li>Randomised block and Latin square</li></ul></details><details class="plan"><summary>🔒 Premium plan</summary><ul><li>MANOVA</li><li>Factor and principal component analysis</li><li>Cluster and discriminant analysis</li><li>Advanced Bayesian models</li><li>Time series</li></ul></details>
+<a href="#sessions">Ask about an upgrade</a>
+<p><button class="btn alt" id="out">Log out</button></p>
+</section>
+<section data-view="privacy" hidden><h1>Privacy notice</h1>
+<p>Data files you upload are analysed in your browser and are not sent to Mokel. In this preview, your name and email are stored only on this device.</p>
+<p>Fonts and statistics libraries are downloaded from third-party services, which can see your IP address. Booking and feedback are sent only when you send the email yourself. This notice will change when online accounts are added.</p><a class="btn" href="#home">Home</a></section>
+<section data-view="feedback" hidden><h1>Feedback</h1><p>Tell us what worked and what did not. Do not include private research data.</p>
+<label class="field">Your message<textarea id="fb" rows="4"></textarea></label><button class="btn" id="fbsend">Prepare email</button><p id="fbmsg" role="status"></p><a href="#home">Home</a></section>
+<section data-view="sessions" hidden>
+<h1>Book a session</h1><p>Tell us what you need help with. Your email app will open so you can send the request.</p>
+<form id="book"><label class="field">Your name<input id="bname" required></label>
+<label class="field">What do you need help with?<textarea id="btopic" rows="3" required></textarea></label>
+<label class="field">Preferred date<input id="bdate" type="date" required></label>
+<button class="btn">Prepare request</button><p id="bmsg" role="status"></p></form>
+</section>
+<section data-view="lab" hidden>
+<h1>Your analysis</h1><p>Upload a CSV file. Your data stays on this device.</p>
+<input type="file" id="file" accept=".csv,.xlsx,.xls,text/csv">
+<label class="btn" for="file">Upload CSV or Excel</label>
+<button class="btn alt" id="sample">Try sample data</button>
+<p id="msg" role="alert"></p>
+
+<section id="work" hidden>
+  <h2>Data preview</h2>
+  <p id="info"></p>
+  <div class="scroll"><table id="preview"></table></div>
+  <h2>Check your variables</h2>
+  <p>Change any type that is wrong. For example, 1 and 2 used for sex are categories, not numbers.</p>
+  <div id="vars"></div>
+  <button class="btn" id="confirm">Confirm variables</button>
+  <p id="done" role="status"></p>
+  <div id="analysis" hidden>
+    <h2>Choose your analysis</h2>
+    <p><select id="goal" aria-label="Analysis"><option value="describe">Descriptive statistics</option><option value="regression">Simple linear regression</option><option value="anova">One-way ANOVA</option><option value="ttest">Compare two groups</option><option value="correlation">Correlation</option><option value="chisq">Chi-square test</option><option value="multiple">Multiple regression</option><option value="twoway">Two-way / factorial ANOVA</option><option value="bayes">Bayesian basics</option><option value="paired">Paired t-test</option><option value="logistic">Logistic regression</option><option value="ancova">ANCOVA</option><option value="rm">Repeated measures ANOVA</option><option value="rcbd">Randomised block design</option><option value="latin">Latin square</option><option value="split">Split-plot design</option><option value="manova">MANOVA</option><option value="pca">Principal component analysis</option><option value="factor">Factor analysis</option><option value="cluster">Cluster analysis</option><option value="lda">Discriminant analysis</option><option value="bayesreg">Bayesian regression</option><option value="series">Time series forecast</option></select></p>
+    <p><label id="la" for="a"></label><br><select id="a"></select></p>
+    <p id="bwrap"><label id="lb" for="b"></label><br><select id="b"></select></p>
+    <div id="adv" hidden></div>
+    <button class="btn" id="run">Run analysis</button>
+    <div id="result" class="var" role="status" hidden></div>
+    <div id="chart"></div>
+    <details class="plan"><summary>Defence sheet</summary><p id="defence">Run an analysis first.</p></details>
+    <button class="btn alt" id="save">Download Word report</button><button class="btn alt" type="button" onclick="print()">Print or save PDF</button>
+  </div>
+</section>
+</main>
+<footer><small>© 2026 Mokel Data and Analytics. All rights reserved.</small></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let headers = [], rows = [], types = [];
+
+// Handles quoted fields, commas inside quotes and Windows line endings
+function parseCSV(text){
+  const out = [[]]; let cell = '', quoted = false;
+  text = text.replace(/^\uFEFF/, '');
+  for(let i = 0; i < text.length; i++){
+    const c = text[i];
+    if(quoted){
+      if(c === '"' && text[i+1] === '"'){ cell += '"'; i++; }
+      else if(c === '"') quoted = false;
+      else cell += c;
+    } else if(c === '"' && cell === '') quoted = true;
+    else if(c === ','){ out[out.length-1].push(cell.trim()); cell = ''; }
+    else if(c === '\n'){ out[out.length-1].push(cell.trim()); out.push([]); cell = ''; }
+    else if(c !== '\r') cell += c;
+  }
+  out[out.length-1].push(cell.trim());
+  return out.filter(r => r.some(v => v !== ''));
+}
+
+const isMissing = v => v === '' || /^(na|n\/a|null)$/i.test(v);
+const isNumber = v => v.trim() !== '' && Number.isFinite(Number(v));
+const column = i => rows.map(r => r[i] ?? '');
+const present = i => column(i).filter(v => !isMissing(v));
+
+function guessType(name, i){
+  const vals = present(i);
+  if(/(^|_|\s)id$/i.test(name) && new Set(vals).size === vals.length) return 'ID';
+  if(vals.length && vals.every(isNumber))
+    return new Set(vals).size <= 2 ? 'Categorical' : 'Numeric';
+  return 'Categorical';
+}
+
+function summary(i){
+  const vals = present(i), missing = rows.length - vals.length;
+  let text;
+  if(types[i] === 'Numeric'){
+    const nums = vals.filter(isNumber).map(Number);
+    if(nums.length < vals.length) text = `${vals.length - nums.length} values are not numbers. Fix the file or choose another type.`;
+    else if(!nums.length) text = 'No values.';
+    else text = `From ${nums.reduce((a,b) => Math.min(a,b))} to ${nums.reduce((a,b) => Math.max(a,b))}`;
+  } else {
+    const u = [...new Set(vals)];
+    text = `${u.length} different values: ${u.slice(0,4).join(', ')}${u.length > 4 ? ' and more' : ''}`;
+  }
+  return `${text}. Missing: ${missing}`.replace('..', '.');
+}
+
+function addRow(table, cells, tag){
+  const tr = table.insertRow();
+  cells.forEach(v => { const c = document.createElement(tag); c.textContent = v; tr.appendChild(c); });
+}
+
+function load(text){
+  $('msg').textContent = '';
+  $('work').hidden = true;
+  const data = parseCSV(text);
+  if(data.length < 2){ $('msg').textContent = 'The file needs a header row and at least one row of data.'; return; }
+  headers = data[0]; rows = data.slice(1);
+  const bad = rows.findIndex(r => r.length !== headers.length);
+  if(bad >= 0){ $('msg').textContent = `Data row ${bad+1} has a different number of columns from the header. Fix it and upload again.`; return; }
+  types = headers.map(guessType);
+  $('info').textContent = `${rows.length} rows, ${headers.length} variables. Showing the first 5 rows.`;
+  const t = $('preview'); t.textContent = '';
+  addRow(t, headers, 'th');
+  rows.slice(0,5).forEach(r => addRow(t, r, 'td'));
+  drawVars();
+  $('analysis').hidden = true;
+  $('done').textContent = '';
+  $('work').hidden = false;
+}
+
+function drawVars(){
+  $('vars').textContent = '';
+  headers.forEach((name, i) => {
+    const box = document.createElement('div'); box.className = 'var';
+    const top = document.createElement('div');
+    const label = document.createElement('strong'); label.textContent = name;
+    const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Type of ' + name);
+    ['Numeric','Categorical','Ordinal','ID'].forEach(o => sel.add(new Option(o, o)));
+    sel.value = types[i];
+    const note = document.createElement('p'); note.textContent = summary(i);
+    sel.onchange = () => { types[i] = sel.value; note.textContent = summary(i); $('done').textContent = ''; $('analysis').hidden = true; };
+    top.append(label, sel); box.append(top, note); $('vars').appendChild(box);
+  });
+}
+
+$('file').onchange = e => {
+  const f = e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = () => load(reader.result);
+  reader.onerror = () => $('msg').textContent = 'Could not read the file. Try uploading it again.';
+  reader.readAsText(f);
+  e.target.value = '';
+};
+
+$('sample').onclick = () => load(`Date,Block,Column,Irrigation,Variety,Treatment,Soil_pH,Rainfall,Fertiliser,Height_wk4,Height_wk8,Leaf_area,Seed_weight,Yield,High_yield,Market_price
+2025-01-06,B1,C1,Rainfed,Variety_A,Rainfed_Variety_A,6.31,134.5,88.1,26.9,50.3,186.6,28.45,3.98,No,285.2
+2025-01-13,B1,C2,Rainfed,Variety_B,Rainfed_Variety_B,6.85,108.3,93.0,32.4,56.5,202.2,28.95,4.44,No,307.7
+2025-01-20,B1,C3,Rainfed,Variety_C,Rainfed_Variety_C,6.0,82.7,84.3,29.7,50.5,184.9,25.2,3.37,No,304.7
+2025-01-27,B1,C4,Rainfed,Variety_D,Rainfed_Variety_D,6.61,105.8,46.6,36.9,60.3,246.1,29.66,3.9,No,300.1
+2025-02-03,B1,C5,Irrigated,Variety_A,Irrigated_Variety_A,6.42,114.5,67.7,23.2,43.9,169.4,25.89,3.57,No,302.9
+2025-02-10,B1,C6,Irrigated,Variety_B,Irrigated_Variety_B,6.78,124.8,44.4,30.9,57.4,225.3,29.27,5.03,Yes,313.8
+2025-02-17,B1,C7,Irrigated,Variety_C,Irrigated_Variety_C,6.21,124.1,77.3,32.2,58.7,214.3,30.91,5.46,Yes,309.0
+2025-02-24,B1,C8,Irrigated,Variety_D,Irrigated_Variety_D,6.68,120.9,41.4,42.1,63.2,250.4,31.93,4.89,Yes,314.6
+2025-03-03,B2,C1,Rainfed,Variety_B,Rainfed_Variety_B,5.95,132.6,67.3,31.1,52.3,206.5,31.53,4.87,Yes,329.7
+2025-03-10,B2,C2,Rainfed,Variety_C,Rainfed_Variety_C,7.01,78.0,83.7,37.7,57.8,237.2,32.12,5.38,Yes,318.2
+2025-03-17,B2,C3,Rainfed,Variety_D,Rainfed_Variety_D,6.04,117.0,111.6,33.1,53.9,236.2,29.09,4.51,No,310.5
+2025-03-24,B2,C4,Irrigated,Variety_A,Irrigated_Variety_A,6.77,119.5,109.6,27.4,55.7,232.4,29.44,5.1,Yes,319.0
+2025-03-31,B2,C5,Irrigated,Variety_B,Irrigated_Variety_B,6.51,95.1,91.0,32.8,57.9,210.3,28.57,4.86,Yes,329.0
+2025-04-07,B2,C6,Irrigated,Variety_C,Irrigated_Variety_C,5.55,83.9,84.9,32.7,61.0,211.0,29.31,4.77,Yes,327.7
+2025-04-14,B2,C7,Irrigated,Variety_D,Irrigated_Variety_D,6.06,96.8,104.2,31.3,56.9,191.7,24.46,4.21,No,330.2
+2025-04-21,B2,C8,Rainfed,Variety_A,Rainfed_Variety_A,6.38,129.5,62.9,31.4,55.3,205.9,28.81,3.29,No,326.5
+2025-04-28,B3,C1,Rainfed,Variety_C,Rainfed_Variety_C,6.43,118.2,84.3,36.5,54.7,227.6,30.76,5.15,Yes,336.2
+2025-05-05,B3,C2,Rainfed,Variety_D,Rainfed_Variety_D,6.14,121.1,102.7,37.4,58.3,229.7,30.06,4.78,Yes,340.5
+2025-05-12,B3,C3,Irrigated,Variety_A,Irrigated_Variety_A,6.3,120.5,99.6,32.1,56.6,215.4,32.53,5.02,Yes,335.0
+2025-05-19,B3,C4,Irrigated,Variety_B,Irrigated_Variety_B,5.93,94.8,79.7,32.2,53.3,230.6,27.75,4.16,No,345.6
+2025-05-26,B3,C5,Irrigated,Variety_C,Irrigated_Variety_C,6.49,83.9,51.0,38.5,65.9,242.9,32.86,5.03,Yes,343.0
+2025-06-02,B3,C6,Irrigated,Variety_D,Irrigated_Variety_D,6.52,93.1,118.0,34.7,63.9,222.9,27.83,4.61,No,351.8
+2025-06-09,B3,C7,Rainfed,Variety_A,Rainfed_Variety_A,6.14,107.8,60.4,18.7,39.0,124.4,20.25,2.56,No,340.9
+2025-06-16,B3,C8,Rainfed,Variety_B,Rainfed_Variety_B,6.59,140.0,80.6,32.5,54.9,240.6,32.35,5.05,Yes,353.0
+2025-06-23,B4,C1,Rainfed,Variety_D,Rainfed_Variety_D,6.5,94.5,110.0,38.3,59.8,237.2,31.96,4.23,No,366.6
+2025-06-30,B4,C2,Irrigated,Variety_A,Irrigated_Variety_A,6.15,122.6,46.9,32.1,58.9,242.1,32.2,4.61,No,350.0
+2025-07-07,B4,C3,Irrigated,Variety_B,Irrigated_Variety_B,6.51,132.7,54.7,27.2,53.5,193.7,27.44,5.04,Yes,367.0
+2025-07-14,B4,C4,Irrigated,Variety_C,Irrigated_Variety_C,6.42,89.0,52.8,30.9,56.6,212.8,27.8,3.71,No,359.8
+2025-07-21,B4,C5,Irrigated,Variety_D,Irrigated_Variety_D,6.46,106.2,86.7,37.7,60.1,219.2,31.84,4.94,Yes,364.3
+2025-07-28,B4,C6,Rainfed,Variety_A,Rainfed_Variety_A,6.2,116.1,43.3,31.7,49.8,222.9,28.29,3.11,No,351.2
+2025-08-04,B4,C7,Rainfed,Variety_B,Rainfed_Variety_B,6.22,103.3,40.9,34.7,53.5,183.4,24.95,3.12,No,367.5
+2025-08-11,B4,C8,Rainfed,Variety_C,Rainfed_Variety_C,5.67,89.3,45.4,32.4,54.8,250.0,28.29,4.15,No,361.0
+2025-08-18,B5,C1,Irrigated,Variety_A,Irrigated_Variety_A,6.29,109.2,65.4,30.9,62.5,218.5,26.5,3.96,No,369.3
+2025-08-25,B5,C2,Irrigated,Variety_B,Irrigated_Variety_B,5.99,121.2,111.1,41.5,67.0,255.8,36.72,6.55,Yes,383.0
+2025-09-01,B5,C3,Irrigated,Variety_C,Irrigated_Variety_C,6.49,103.7,75.1,33.2,56.8,213.2,27.88,5.19,Yes,382.9
+2025-09-08,B5,C4,Irrigated,Variety_D,Irrigated_Variety_D,6.5,106.1,106.2,32.8,57.2,241.3,33.14,5.44,Yes,391.7
+2025-09-15,B5,C5,Rainfed,Variety_A,Rainfed_Variety_A,6.8,89.1,86.8,34.2,55.9,216.9,29.04,4.11,No,382.8
+2025-09-22,B5,C6,Rainfed,Variety_B,Rainfed_Variety_B,6.14,116.3,94.3,31.5,55.4,211.1,28.76,4.6,No,376.7
+2025-09-29,B5,C7,Rainfed,Variety_C,Rainfed_Variety_C,6.91,108.2,96.5,34.1,56.4,228.9,31.67,5.07,Yes,373.5
+2025-10-06,B5,C8,Rainfed,Variety_D,Rainfed_Variety_D,6.09,108.3,67.5,25.5,48.6,159.1,22.41,2.95,No,398.3
+2025-10-13,B6,C1,Irrigated,Variety_B,Irrigated_Variety_B,6.42,117.8,104.0,28.6,51.6,188.8,28.2,5.3,Yes,394.0
+2025-10-20,B6,C2,Irrigated,Variety_C,Irrigated_Variety_C,6.29,100.5,106.7,39.2,63.9,235.7,33.64,6.45,Yes,397.8
+2025-10-27,B6,C3,Irrigated,Variety_D,Irrigated_Variety_D,6.34,83.3,80.3,27.9,49.7,190.0,25.22,3.84,No,379.1
+2025-11-03,B6,C4,Rainfed,Variety_A,Rainfed_Variety_A,6.56,148.9,87.6,36.3,57.9,228.2,35.87,5.02,Yes,398.5
+2025-11-10,B6,C5,Rainfed,Variety_B,Rainfed_Variety_B,6.04,105.0,58.3,27.2,48.1,201.1,29.09,3.91,No,407.6
+2025-11-17,B6,C6,Rainfed,Variety_C,Rainfed_Variety_C,6.14,96.7,52.7,34.7,60.9,210.1,27.6,3.7,No,403.6
+2025-11-24,B6,C7,Rainfed,Variety_D,Rainfed_Variety_D,5.64,109.7,76.4,45.8,67.3,253.6,36.68,4.99,Yes,414.2
+2025-12-01,B6,C8,Irrigated,Variety_A,Irrigated_Variety_A,6.04,122.3,86.0,26.5,52.1,160.5,26.26,4.34,No,391.1
+2025-12-08,B7,C1,Irrigated,Variety_C,Irrigated_Variety_C,6.33,129.0,116.6,33.8,58.5,229.2,34.2,6.4,Yes,396.2
+2025-12-15,B7,C2,Irrigated,Variety_D,Irrigated_Variety_D,6.67,96.7,63.0,36.0,61.5,204.4,26.2,3.94,No,417.1
+2025-12-22,B7,C3,Rainfed,Variety_A,Rainfed_Variety_A,6.56,104.1,82.4,24.2,47.1,177.8,24.81,3.13,No,415.9
+2025-12-29,B7,C4,Rainfed,Variety_B,Rainfed_Variety_B,6.57,113.1,104.8,31.8,53.7,210.3,27.69,4.66,Yes,423.6
+2026-01-05,B7,C5,Rainfed,Variety_C,Rainfed_Variety_C,6.03,107.0,48.2,38.5,62.6,212.3,30.37,4.65,Yes,410.7
+2026-01-12,B7,C6,Rainfed,Variety_D,Rainfed_Variety_D,5.97,130.2,61.8,34.0,53.7,212.8,29.47,4.03,No,419.3
+2026-01-19,B7,C7,Irrigated,Variety_A,Irrigated_Variety_A,6.5,129.4,107.4,25.1,48.8,198.2,29.76,5.06,Yes,427.4
+2026-01-26,B7,C8,Irrigated,Variety_B,Irrigated_Variety_B,6.32,106.2,119.0,33.2,57.3,191.4,29.54,5.48,Yes,425.8
+2026-02-02,B8,C1,Irrigated,Variety_D,Irrigated_Variety_D,6.47,112.8,87.7,29.9,52.6,167.9,23.72,3.93,No,415.9
+2026-02-09,B8,C2,Rainfed,Variety_A,Rainfed_Variety_A,6.24,91.6,103.2,39.3,62.0,229.0,33.64,4.66,Yes,417.5
+2026-02-16,B8,C3,Rainfed,Variety_B,Rainfed_Variety_B,6.57,89.2,53.4,35.9,61.8,213.0,30.56,3.13,No,413.2
+2026-02-23,B8,C4,Rainfed,Variety_C,Rainfed_Variety_C,6.39,80.1,56.8,27.6,55.3,164.2,23.62,2.26,No,430.7
+2026-03-02,B8,C5,Rainfed,Variety_D,Rainfed_Variety_D,6.19,121.1,109.7,31.7,50.1,212.5,28.25,4.39,No,424.4
+2026-03-09,B8,C6,Irrigated,Variety_A,Irrigated_Variety_A,6.91,111.0,94.9,36.7,65.5,253.0,35.24,5.59,Yes,423.0
+2026-03-16,B8,C7,Irrigated,Variety_B,Irrigated_Variety_B,5.75,130.3,87.0,32.2,54.0,231.3,29.09,4.74,Yes,435.4
+2026-03-23,B8,C8,Irrigated,Variety_C,Irrigated_Variety_C,6.23,131.7,97.4,34.9,61.1,209.6,30.88,5.72,Yes,435.6`);
+
+$('confirm').onclick = () => {
+  const wrong = headers.filter((h, i) => types[i] === 'Numeric' && !present(i).every(isNumber));
+  $('done').textContent = wrong.length
+    ? 'These are marked Numeric but contain text: ' + wrong.join(', ')
+    : 'Variables confirmed. Choose your analysis below.';
+  if(wrong.length) return;
+  for(const id of ['a','b']){
+    $(id).textContent = '';
+    headers.forEach((h,i) => { if(types[i] !== 'ID') $(id).add(new Option(h, i)); });
+  }
+  if($('b').options.length > 1) $('b').selectedIndex = 1;
+  setGoal(); $('analysis').hidden = false;
+};
+const ADV = {"multiple": ["Outcome", "Predictors", "", ""], "twoway": ["Outcome", "Factors (2 or more)", "", ""], "bayes": ["Variable", "", "", ""], "paired": ["First measurement", "Second measurement", "", ""], "logistic": ["Outcome (2 categories)", "Numeric predictors", "", ""], "ancova": ["Outcome", "Factor", "", "Covariate"], "rm": ["Outcome", "Within-subject factors", "Subject ID", ""], "rcbd": ["Outcome", "Treatment", "Block", ""], "latin": ["Outcome", "Treatment", "Row", "Column"], "split": ["Outcome", "Sub-plot factor", "Block", "Whole-plot factor"], "manova": ["Outcomes (2 or more)", "Factors", "", ""], "pca": ["Variables", "", "", ""], "factor": ["Variables (3 or more)", "", "", ""], "cluster": ["Variables", "", "", ""], "lda": ["Measurements", "Group", "", ""], "bayesreg": ["Outcome", "Predictors", "", ""], "series": ["Values in time order", "", "", ""]};
+function setGoal(){
+  const k = $('goal').value, adv = ADV[k];
+  $('adv').hidden = !adv; $('adv').textContent = ''; $('result').hidden = true;
+  $('la').parentElement.hidden = !!adv;
+  if(adv){
+    $('bwrap').hidden = true;
+    adv.forEach((label, n) => {
+      if(!label) return;
+      const box = document.createElement('fieldset'), t = document.createElement('legend');
+      t.textContent = label; box.appendChild(t); box.dataset.role = 'yxgh'[n];
+      headers.forEach((h,i) => {
+        const l = document.createElement('label'), c = document.createElement('input');
+        c.type = 'checkbox'; c.value = i; c.onchange = () => $('result').hidden = true;
+        l.append(c, ' ' + h); l.style.display = 'block'; l.style.padding = '.35rem 0'; box.appendChild(l);
+      });
+      $('adv').appendChild(box);
+    });
+    return;
+  }
+  const g = k === 'describe' ? k : ['anova','ttest'].includes(k) ? 'compare' : 'relate';
+  $('la').textContent = g === 'compare' ? 'Outcome to compare' : g === 'relate' ? 'First variable (predictor)' : 'Variable';
+  $('lb').textContent = g === 'compare' ? 'Grouping variable' : 'Second variable (outcome)';
+  $('bwrap').hidden = g === 'describe';
+  $('result').hidden = true;
+}
+$('goal').onchange = setGoal;
+$('a').onchange = $('b').onchange = () => $('result').hidden = true;
+
+async function runAdvanced(method, out){
+  const pick = r => [...document.querySelectorAll(`#adv [data-role=${r}] input:checked`)].map(c => +c.value);
+  out.textContent = 'Working. Extra libraries download the first time.';
+  $('run').disabled = true;
+  try{
+    const py = await getEngine();
+    await py.loadPackage(['pandas','statsmodels','scikit-learn']);
+    py.runPython($('advanced').textContent);
+    const cols = {};
+    headers.forEach((h,i) => cols[i] = column(i).map(v => isMissing(v) ? null : v));
+    const fn = py.globals.get('advanced');
+    out.textContent = fn(JSON.stringify({method, names:headers, types, cols, y:pick('y'), x:pick('x'), g:pick('g'), h:pick('h')}));
+    fn.destroy();
+    past.push($('goal').selectedOptions[0].text + '\n' + out.textContent); showHistory();
+  }catch(e){
+    console.error(e);
+    out.textContent = 'The analysis did not run. Check your connection and try again.';
+  }
+  $('run').disabled = false;
+}
+
+// Python (with SciPy) is downloaded only on the first analysis
+let engine;
+function getEngine(){
+  return engine ||= (async () => {
+    await new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+      s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+    });
+    const py = await loadPyodide();
+    await py.loadPackage('scipy');
+    py.runPython($('stats').textContent);
+    return py;
+  })().catch(e => { engine = null; throw e; });
+}
+
+$('run').onclick = async () => {
+  const want = $('goal').value;
+  const g = want === 'describe' ? want : ['anova','ttest'].includes(want) ? 'compare' : 'relate', i = +$('a').value, j = +$('b').value;
+  const out = $('result'); out.hidden = false;
+  if(ADV[want]) return runAdvanced(want, out);
+  if(g !== 'describe' && i === j){ out.textContent = 'Choose two different variables.'; return; }
+  out.textContent = 'Working. The first run downloads the statistics engine and may take a while.';
+  $('run').disabled = true;
+  try{
+    const py = await getEngine();
+    const clean = k => column(k).map(v => isMissing(v) ? null : v);
+    const fn = py.globals.get('run');
+    out.textContent = fn(JSON.stringify({goal:g, want, a:clean(i), b:g === 'describe' ? null : clean(j),
+      ta:types[i], tb:types[j], na:headers[i], nb:headers[j]}));
+    past.push(out.textContent); showHistory();
+    fn.destroy();
+  }catch(e){
+    console.error(e);
+    out.textContent = 'The analysis did not run. Check your internet connection and the chosen variables, then try again.';
+  }
+  $('run').disabled = false;
+};
+// Put your business email between the quotes
+const CONTACT = '';
+let user = '', accounts = {};
+try{ accounts = JSON.parse(localStorage.getItem('mokel-accounts')) || {}; }catch(e){}
+function route(){
+  let v = location.hash.slice(1) || 'home';
+  document.querySelector('.bar details').open = false;
+  const part = ['services','how','plans','about','contact'].includes(v) ? v : '';
+  if(part) v = 'home';
+  if(!['home','register','login','dash','lab','sessions','privacy','feedback'].includes(v)) v = 'home';
+  if((v === 'lab' || v === 'dash') && !user){ location.replace('#login'); return; }
+  if((v === 'login' || v === 'register') && user){ location.replace('#dash'); return; }
+  document.querySelectorAll('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
+  document.querySelector('footer:not(#contact)').hidden = v === 'home';
+  part ? $(part).scrollIntoView() : scrollTo(0,0);
+}
+addEventListener('hashchange', route);
+// Close the menu on an outside tap, a menu choice or the Escape key
+const menu = document.querySelector('.bar details');
+document.addEventListener('click', e => {
+  if(!menu.contains(e.target) || e.target.closest('.menu a')) menu.open = false;
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') menu.open = false; });
+function enter(name){
+  user = name;
+  $('hello').textContent = 'Welcome, ' + name;
+  $('account').textContent = 'My page'; $('bname').value = name;
+  location.replace('#dash'); route();
+}
+$('reg').onsubmit = e => {
+  e.preventDefault();
+  const name = $('rname').value.trim(); if(!name) return;
+  accounts[$('remail').value.trim().toLowerCase()] = name;
+  try{ localStorage.setItem('mokel-accounts', JSON.stringify(accounts)); }catch(err){}
+  e.target.reset(); enter(name);
+};
+$('login').onsubmit = e => {
+  e.preventDefault();
+  const name = accounts[$('lemail').value.trim().toLowerCase()];
+  if(!name){ $('lmsg').textContent = 'No account found for this email. Please register first.'; return; }
+  $('lmsg').textContent = ''; e.target.reset(); enter(name);
+};
+let past = [];
+function showHistory(){
+  $('count').textContent = past.length;
+  $('history').textContent = '';
+  if(!past.length){ $('history').textContent = 'Nothing yet. Your results will appear here.'; return; }
+  past.slice(-3).reverse().forEach(t => {
+    const d = document.createElement('details'); d.className = 'plan';
+    const h = document.createElement('summary'); h.textContent = t.split('\n')[0];
+    const p = document.createElement('p'); p.textContent = t; p.style.whiteSpace = 'pre-wrap';
+    d.append(h, p); $('history').appendChild(d);
+  });
+}
+showHistory();
+$('try').onclick = () => { $('sample').click(); location.hash = 'lab'; };
+$('out').onclick = () => { location.hash = ''; location.reload(); };
+// Free plan methods. Set LOCK_PLANS to false to test everything.
+const LOCK_PLANS = false; // set to true before launch
+if(LOCK_PLANS) [...$('goal').options].forEach(o => {
+  if(!['describe','regression','anova'].includes(o.value)){ o.disabled = true; o.text += ' (Normal plan)'; }
+});
+$('book').onsubmit = e => {
+  e.preventDefault();
+  if(!CONTACT){ $('bmsg').textContent = 'Booking is not open yet. Please check back soon.'; return; }
+  const body = `Name: ${$('bname').value}\nDate: ${$('bdate').value}\nHelp needed: ${$('btopic').value}`;
+  location.href = `mailto:${CONTACT}?subject=${encodeURIComponent('Session request')}&body=${encodeURIComponent(body)}`;
+  $('bmsg').textContent = 'Send the message in your email app to complete your request.';
+};
+// Defence sheet: why, what to check, and likely questions
+const DEFENCE = {
+describe:['You wanted to summarise one variable.','Check for entry errors and unusual values.'],
+regression:['One numeric predictor explains a numeric outcome.','Linear pattern, independent rows, even residual spread, roughly normal residuals.'],
+anova:['A numeric outcome is compared across 3 or more independent groups.','Independence, normality within groups, similar variances.'],
+ttest:['Two independent groups are compared. Welch is used for numbers, Mann-Whitney for ordinal data.','Independence; for Welch, no strong departure from normality.'],
+correlation:['You measured the strength of a relationship.','Linear (Pearson) or monotonic (Spearman) pattern. It does not show cause.'],
+chisq:['Two categorical variables are tested for association.','Independent counts and mostly expected counts of 5 or more.'],
+multiple:['Several predictors explain one numeric outcome.','Linearity, independence, even spread, normal residuals, predictors not too strongly related.'],
+twoway:['Two or more factors and their interaction are tested.','Independence, normal residuals, similar variances. Read the interaction first.'],
+paired:['The same units were measured twice.','Correct pairing and roughly normal differences.'],
+logistic:['The outcome has two categories.','Independence, linear log-odds, enough cases in both categories.'],
+ancova:['Groups are compared after adjusting for a covariate.','Equal slopes, normal residuals, similar variances.'],
+rm:['The same subjects were measured under several conditions.','Complete data, normal residuals, sphericity.'],
+rcbd:['Blocking removes a known source of variation.','No block by treatment interaction, normal residuals.'],
+latin:['Rows and columns are both controlled.','No interactions among row, column and treatment.'],
+split:['One factor is applied to whole plots and another to sub-plots.','Correct randomisation at both levels; each has its own error term.'],
+manova:['Several related outcomes are tested together.','Multivariate normality and similar covariance matrices.'],
+pca:['Many variables are reduced to fewer components.','Related numeric variables and an adequate sample.'],
+factor:['You looked for hidden factors behind variables.','Adequate sample and meaningful correlations.'],
+cluster:['Similar cases are grouped without known labels.','Results depend on the variables and scaling chosen.'],
+lda:['Measurements are used to separate known groups.','Similar covariance matrices; check prediction accuracy.'],
+bayes:['You estimated a mean or proportion with a probability interval.','State the prior used.'],
+bayesreg:['You estimated regression effects with probability intervals.','Regression assumptions and a flat prior.'],
+series:['Values collected over time are forecast.','Correct time order, no gaps, residuals without pattern.']};
+let ran = '';
+function chart(){
+  const box = $('chart'); box.textContent = '';
+  if(ADV[ran]) return;
+  const i = +$('a').value, j = +$('b').value, NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 320 210'); svg.setAttribute('width','100%');
+  const add = (tag, at, text) => { const e = document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k, at[k]); if(text !== undefined) e.textContent = text; svg.appendChild(e); };
+  const scale = (v, lo, hi, a, b) => a + (v-lo)/((hi-lo)||1)*(b-a);
+  const label = (x, y, t) => add('text',{x, y, 'font-size':10, fill:'#655f7a', 'text-anchor':'middle'}, t);
+  if(['regression','correlation'].includes(ran)){
+    const p = rows.filter(r => isNumber(r[i]) && isNumber(r[j])).map(r => [+r[i], +r[j]]);
+    if(!p.length) return;
+    const xs = p.map(v => v[0]), ys = p.map(v => v[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    p.forEach(v => add('circle',{cx:scale(v[0],x0,x1,30,305), cy:scale(v[1],y0,y1,175,15), r:3, fill:'#5f35b5'}));
+    label(167,195,`${headers[i]} (${x0} to ${x1})`); label(160,208,`Up: ${headers[j]} (${y0} to ${y1})`);
+  } else {
+    let bars;
+    if(['anova','ttest'].includes(ran)){
+      const g = {}; rows.forEach(r => { if(isNumber(r[i]) && !isMissing(r[j])) (g[r[j]] ||= []).push(+r[i]); });
+      bars = Object.entries(g).map(([k,v]) => [k, v.reduce((a,b) => a+b,0)/v.length]);
+    } else if(ran === 'describe' && types[i] === 'Numeric'){
+      const v = present(i).filter(isNumber).map(Number), lo = Math.min(...v), w = (Math.max(...v)-lo)/7 || 1, n = Array(7).fill(0);
+      v.forEach(x => n[Math.min(6, Math.floor((x-lo)/w))]++);
+      bars = n.map((c,k) => [(lo+k*w).toFixed(1), c]);
+    } else if(ran === 'describe' || ran === 'chisq'){
+      const c = {}; present(i).forEach(x => c[x] = (c[x]||0)+1); bars = Object.entries(c);
+    }
+    if(!bars || !bars.length || bars.length > 10) return;
+    const top = Math.max(0, ...bars.map(b => b[1])), low = Math.min(0, ...bars.map(b => b[1])), w = 290/bars.length, zero = scale(0,low,top,165,25);
+    bars.forEach(([k,v],n) => {
+      const y = scale(v,low,top,165,25);
+      add('rect',{x:20+n*w, y:Math.min(y,zero), width:w-6, height:Math.abs(zero-y), rx:3, fill:'#5f35b5'});
+      label(20+n*w+w/2-3, 180, String(k).slice(0,10)); label(20+n*w+w/2-3, Math.min(y,zero)-4, +v.toFixed(2));
+    });
+    label(160,203, ['anova','ttest'].includes(ran) ? `Mean ${headers[i]} by ${headers[j]}` : headers[i]);
+  }
+  box.appendChild(svg);
+}
+// Update the chart and defence sheet whenever a new result appears
+new MutationObserver(() => {
+  const t = $('result').textContent;
+  if(t.startsWith('Working')) return;
+  ran = $('goal').value;
+  const [why, check] = DEFENCE[ran];
+  $('defence').textContent = `Why this analysis: ${why}\nAssumptions to check: ${check}\nReporting: give the statistic, degrees of freedom, p-value and size of the effect.\nBe ready to answer: Why this test? Were its assumptions met? What does the result not show?`;
+  $('defence').style.whiteSpace = 'pre-line';
+  chart();
+}).observe($('result'), {childList:true});
+for(const id of ['goal','a','b']) $(id).addEventListener('change', () => { $('chart').textContent = ''; $('defence').textContent = 'Run an analysis first.'; });
+const safe = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('save').onclick = () => {
+  if($('result').hidden || $('run').disabled || !ran){ alert('Run an analysis first, then download it.'); return; }
+  const html = `<html><meta charset="utf-8"><body><h1>Mokel Data and Analytics</h1><h2>${safe($('goal').selectedOptions[0].text)}</h2><pre>${safe($('result').textContent)}</pre><h2>Defence sheet</h2><pre style="white-space:pre-wrap">${safe($('defence').textContent)}</pre></body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], {type:'application/msword'}));
+  a.download = 'mokel-report.doc'; a.click();
+};
+$('fbsend').onclick = () => {
+  if(!CONTACT){ $('fbmsg').textContent = 'Feedback email is not set up yet.'; return; }
+  location.href = `mailto:${CONTACT}?subject=Mokel%20feedback&body=${encodeURIComponent($('fb').value)}`;
+};
+route();
+setTimeout(() => $('splash').remove(), 1000);
+// ---- WhatsApp and Mokel Assistant ----
+// Your WhatsApp number in international format, digits only, e.g. 234XXXXXXXXXX
+const WHATSAPP = '';
+function say(text, me, action, label){
+  const p = document.createElement('div'); p.className = me ? 'msg me' : 'msg'; p.textContent = text;
+  if(action){ const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = action; p.append(document.createElement('br'), b); }
+  $('log').appendChild(p); $('log').scrollTop = $('log').scrollHeight;
+}
+$('wa').onclick = () => {
+  if(WHATSAPP) window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hello Mokel Data and Analytics, I need help with '), '_blank');
+  else { $('chat').hidden = false; say('WhatsApp chat is not set up yet. I can help you here for now.'); }
+};
+$('open').onclick = () => {
+  $('chat').hidden = !$('chat').hidden;
+  if(!$('log').childElementCount) say(user
+    ? 'Hello ' + user + '. Attach your data or ask me: "check my data", "replicates Irrigation Variety", or "compare Yield by Variety".'
+    : 'Hello, welcome to Mokel. Ask me how to register, about plans, or how to report a problem. Log in for help with your data.');
+};
+$('shut').onclick = () => $('chat').hidden = true;
+
+function inspect(){
+  const out = [`${rows.length} rows and ${headers.length} variables.`];
+  if(rows.length < 30) out.push('The sample is small, so be careful with conclusions.');
+  const dup = rows.length - new Set(rows.map(r => JSON.stringify(r))).size;
+  if(dup) out.push(`${dup} repeated row(s). Check they are not entered twice.`);
+  headers.forEach((h,i) => {
+    const v = present(i), miss = rows.length - v.length, u = new Set(v);
+    if(miss) out.push(`${h}: ${miss} missing value(s).`);
+    if(u.size === 1) out.push(`${h}: every value is the same.`);
+    if(types[i] === 'Numeric' && v.every(isNumber) && v.length > 3){
+      const x = v.map(Number).sort((a,b) => a-b), q = f => x[Math.floor(f*(x.length-1))], w = 1.5*(q(.75)-q(.25));
+      const odd = x.filter(n => n < q(.25)-w || n > q(.75)+w).length;
+      if(odd) out.push(`${h}: ${odd} unusual value(s). Confirm them; do not delete without a reason.`);
+    } else {
+      if(types[i] === 'Numeric') out.push(`${h}: contains text in a numeric column.`);
+      else if(new Set(v.map(s => s.toLowerCase())).size < u.size) out.push(`${h}: same category typed with different capital letters.`);
+    }
+  });
+  if(out.length === 1) out.push('I found no obvious problems. This does not prove the data is correct.');
+  return out.join('\n');
+}
+
+function replicates(ix){
+  const f = ix.filter(i => types[i] === 'Categorical');
+  if(!f.length) return 'Name your factor columns, for example: replicates Irrigation Variety';
+  const count = {};
+  rows.forEach(r => { const k = f.map(i => r[i] || '(missing)').join(' + '); count[k] = (count[k] || 0) + 1; });
+  const n = Object.values(count), possible = f.reduce((a,i) => a * new Set(present(i)).size, 1);
+  const list = Object.entries(count).slice(0,12).map(([k,c]) => `${k}: ${c}`).join('\n');
+  const even = new Set(n).size === 1 && n.length === possible;
+  return (even ? `Balanced: every combination has ${n[0]} row(s).` : `Not balanced: counts range from ${Math.min(...n)} to ${Math.max(...n)}, and ${Math.max(0, possible - n.length)} combination(s) are missing. Check for data entry errors. Split-plot, Latin square and block designs here need complete data.`) + '\n' + list;
+}
+
+function setUp(method, y, x){
+  location.hash = 'lab';
+  $('confirm').click();
+  $('goal').value = method; setGoal();
+  if(ADV[method]){
+    const tick = (role, list) => list.forEach(i => { const c = document.querySelector(`#adv [data-role=${role}] input[value="${i}"]`); if(c) c.checked = true; });
+    tick('y', y); tick('x', x);
+  } else if(method === 'describe') $('a').value = y[0];
+  else if(['anova','ttest'].includes(method)){ $('a').value = y[0]; $('b').value = x[0]; }
+  else { $('a').value = x[0]; $('b').value = y[0]; }
+  $('chat').hidden = true; $('run').scrollIntoView({block:'center'});
+}
+
+function advise(q, ix){
+  const num = ix.filter(i => types[i] === 'Numeric'), cat = ix.filter(i => types[i] === 'Categorical');
+  const go = (name, method, y, x) => say(`I suggest ${name}.\nOutcome: ${y.map(i => headers[i]).join(', ')}${x.length ? '\nWith: ' + x.map(i => headers[i]).join(', ') : ''}\nCheck that this matches your research design.`, false, () => setUp(method, y, x), 'Set it up for me');
+  if(/predict|affect|determine|influence/.test(q) && num.length > 2) return go('multiple regression', 'multiple', [num[num.length-1]], num.slice(0,-1));
+  if(num.length === 1 && cat.length === 1){
+    const k = new Set(present(cat[0])).size;
+    return k === 2 ? go('a two-group comparison', 'ttest', num, cat) : go('one-way ANOVA', 'anova', num, cat);
+  }
+  if(num.length === 1 && cat.length === 2) return go('factorial ANOVA', 'twoway', num, cat);
+  if(num.length === 2 && /before|after|paired/.test(q)) return go('a paired t-test', 'paired', [num[0]], [num[1]]);
+  if(num.length === 2) return go('simple regression (first named predicts second)', 'regression', [num[1]], [num[0]]);
+  if(cat.length === 2 && !num.length) return go('a chi-square test', 'chisq', [cat[1]], [cat[0]]);
+  if(num.length === 1 && !cat.length) return go('descriptive statistics', 'describe', num, []);
+  say('Tell me your question and name the columns, for example: "compare Yield by Variety" or "relationship between Fertiliser and Yield".\nYour columns: ' + headers.join(', '));
+}
+
+function reply(q){
+  const t = q.toLowerCase();
+  if(/complain|problem|report|email/.test(t)) return say('Sorry about that. Email hello@mokel.example\nSubject: Problem with [page or analysis]\nMessage: Your name, what you did, what you expected, what happened. Attach a screenshot. Do not send private research data.');
+  if(/regist|sign ?up|log ?in|account/.test(t)) return say('Use Register to create a preview account, then Log in with the same email.', false, () => { location.hash = 'register'; $('chat').hidden = true; }, 'Go to Register');
+  if(/plan|price|cost|pay/.test(t)) return say('We have Free, Normal, Medium and Premium plans. For prices, please book a session or contact us.');
+  if(/book|session/.test(t)) return say('You can request a session here.', false, () => { location.hash = 'sessions'; $('chat').hidden = true; }, 'Book a session');
+  if(!user) return say('I can help with registration, plans, sessions and complaints. Please log in for help with your data.');
+  if(!rows.length) return say('Please attach your data first (CSV or Excel).');
+  const ix = headers.map((h,i) => [t.indexOf(h.toLowerCase()), i]).filter(a => a[0] >= 0).sort((a,b) => a[0]-b[0]).map(a => a[1]);
+  if(/replicat|balanc/.test(t)) return say(replicates(ix));
+  if(/check|inspect|clean|missing/.test(t)) return say(inspect());
+  advise(t, ix);
+}
+$('ask').onsubmit = e => {
+  e.preventDefault();
+  const q = $('q').value.trim(); if(!q) return;
+  say(q, true); $('q').value = ''; reply(q);
+};
+
+// CSV and Excel files, from the page or the chat
+function readData(f, done){
+  if(/\.xlsx?$/i.test(f.name)){
+    const go = () => f.arrayBuffer().then(b => {
+      const wb = XLSX.read(b);
+      load(XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]])); done();
+    }).catch(() => $('msg').textContent = 'Could not read that Excel file.');
+    if(window.XLSX) return go();
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = go; s.onerror = () => say('Excel support did not load. Check your connection or upload CSV.');
+    document.head.appendChild(s);
+  } else f.text().then(t => { load(t); done(); });
+}
+$('file').onchange = e => { if(e.target.files[0]) readData(e.target.files[0], () => {}); e.target.value = ''; };
+$('cfile').onchange = e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if(!f) return;
+  if(!user) return say('Please log in before attaching data.');
+  rows = []; readData(f, () => say($('work').hidden ? 'I could not read that file. It needs one header row, then data.' : inspect()));
+};
+
+// ---- Database (Supabase) ----
+// Paste your project URL and publishable (anon) key. NEVER paste the secret or service_role key.
+const SUPABASE_URL = 'https://vjszbuhvgnxvmsylhduj.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_cfdxV-8v_ul9IeI2wmrXiA_6RuHA7rG';
+if(SUPABASE_URL && SUPABASE_KEY){
+  const ready = new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+    s.onload = () => ok(window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY));
+    s.onerror = fail; document.head.appendChild(s);
+  });
+  let uid = null, saved = 0;
+  const show = showHistory;
+  showHistory = () => {
+    show();
+    if(uid && past.length > saved) ready.then(db => db.from('analyses').insert({result: past[past.length-1]}))
+      .then(r => { if(r.error) console.error(r.error); });
+    saved = past.length;
+  };
+  async function signedIn(db, u){
+    const [p, h] = await Promise.all([
+      db.from('profiles').select('full_name').eq('id', u.id).single(),
+      db.from('analyses').select('result').order('id', {ascending:false}).limit(20)]);
+    past = (h.data || []).reverse().map(x => x.result); saved = past.length;
+    uid = u.id; showHistory(); enter(p.data?.full_name || u.email);
+  }
+  ready.then(async db => {
+    const {data} = await db.auth.getSession();
+    if(data.session) signedIn(db, data.session.user);
+  }).catch(() => $('lmsg').textContent = 'Could not reach the server. Check your connection.');
+  $('rpass').closest('section').querySelector('form + p').textContent = 'Your account is stored securely. Already registered? Use Log in from the menu.';
+  const rmsg = document.createElement('p'); rmsg.setAttribute('role','alert'); $('reg').appendChild(rmsg);
+  $('reg').onsubmit = async e => {
+    e.preventDefault(); rmsg.textContent = 'Creating your account...';
+    try{
+      const db = await ready;
+      const {data, error} = await db.auth.signUp({email:$('remail').value.trim(), password:$('rpass').value,
+        options:{data:{full_name:$('rname').value.trim()}}});
+      if(error) rmsg.textContent = error.message;
+      else if(!data.session) rmsg.textContent = 'Check your email to confirm your account, then log in.';
+      else { rmsg.textContent = ''; e.target.reset(); await signedIn(db, data.user); }
+    }catch(err){ rmsg.textContent = 'Could not reach the server. Try again.'; }
+  };
+  $('login').onsubmit = async e => {
+    e.preventDefault(); $('lmsg').textContent = 'Logging in...';
+    try{
+      const db = await ready;
+      const {data, error} = await db.auth.signInWithPassword({email:$('lemail').value.trim(), password:$('lpass').value});
+      if(error){ $('lmsg').textContent = error.message; return; }
+      $('lmsg').textContent = ''; e.target.reset(); await signedIn(db, data.user);
+    }catch(err){ $('lmsg').textContent = 'Could not reach the server. Try again.'; }
+  };
+  $('out').onclick = async () => { const db = await ready; await db.auth.signOut(); location.hash = ''; location.reload(); };
+  async function send(table, row, msg, ok){
+    msg.textContent = 'Sending...';
+    try{
+      const {error} = await (await ready).from(table).insert(row);
+      msg.textContent = error ? 'Not sent. Please try again.' : ok;
+      return !error;
+    }catch(err){ msg.textContent = 'Not sent. Check your connection.'; }
+  }
+  const contact = document.createElement('label');
+  contact.className = 'field'; contact.textContent = 'Email or phone';
+  contact.appendChild(document.createElement('input')).required = true;
+  $('bname').parentElement.after(contact);
+  $('book').querySelector('button').textContent = 'Send request';
+  $('book').parentElement.querySelector('h1 + p').textContent = 'Tell us what you need help with.';
+  $('book').onsubmit = async e => {
+    e.preventDefault();
+    if(await send('bookings', {name:$('bname').value, contact:contact.querySelector('input').value,
+      topic:$('btopic').value, preferred_date:$('bdate').value}, $('bmsg'), 'Request sent. We will contact you.')) e.target.reset();
+  };
+  $('fbsend').textContent = 'Send feedback';
+  $('fbsend').onclick = async () => {
+    const m = $('fb').value.trim();
+    if(m && await send('feedback', {message:m}, $('fbmsg'), 'Thank you for your feedback.')) $('fb').value = '';
+  };
+  document.querySelector('[data-view=privacy] p').textContent = 'Data files are analysed in your browser and not uploaded. Your name, email, analysis results (which can include variable and category names), bookings and feedback are stored in our online database.';
+  document.querySelector('[data-view=privacy] p + p').textContent = 'Passwords are handled by our database provider, Supabase. Fonts and libraries come from third-party services, which can see your IP address. Contact us to have your account and records deleted.';
+}
+
+</script>
+<script type="text/python" id="stats">
+import json
+import numpy as np
+from scipy import stats
+
+def pv(p):
+    return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
+
+def verdict(p, what):
+    return (f"Significant at the 5% level: there is evidence of {what}." if p < 0.05
+            else f"Not significant at the 5% level: there is not enough evidence of {what}.")
+
+def run(text):
+    d = json.loads(text)
+    g, ta, tb, na, nb = d["goal"], d["ta"], d["tb"], d["na"], d["nb"]
+    num = ("Numeric", "Ordinal")
+    if g == "describe":
+        x = [v for v in d["a"] if v is not None]
+        if not x: return "No values to analyse."
+        if ta == "Numeric":
+            x = np.array(x, float)
+            sd = f"{x.std(ddof=1):.3f}" if len(x) > 1 else "not available"
+            return (f"{na}\nn = {len(x)}\nMean = {x.mean():.3f}\nMedian = {np.median(x):.3f}\n"
+                    f"SD = {sd}\nMinimum = {x.min():g}\nMaximum = {x.max():g}")
+        return na + "\n" + "\n".join(f"{k}: {x.count(k)} ({100*x.count(k)/len(x):.1f}%)" for k in sorted(set(x)))
+    pairs = [(a, b) for a, b in zip(d["a"], d["b"]) if a is not None and b is not None]
+    if not pairs: return "No complete pairs of values."
+    a, b = zip(*pairs)
+    try:
+        if ta == "Ordinal": [float(v) for v in a]
+        if tb == "Ordinal" and g == "relate": [float(v) for v in b]
+    except ValueError:
+        return "Code ordinal variables as numbers in order, for example 1, 2, 3."
+    if g == "compare":
+        if ta not in num or tb == "Numeric":
+            return "The outcome must be Numeric or Ordinal, and the grouping variable must be categories."
+        names = sorted(set(b))
+        if d["want"] == "anova" and len(names) < 3: return "One-way ANOVA here needs 3 or more groups."
+        if d["want"] == "ttest" and len(names) != 2: return "This choice needs exactly 2 groups."
+        groups = [np.array([float(x) for x, y in pairs if y == k]) for k in names]
+        if len(names) < 2 or min(map(len, groups)) < 3:
+            return "You need at least 2 groups with 3 or more values each."
+        if len(set(map(float, a))) < 2: return "The outcome has no variation."
+        info = "\n".join(f"{k}: n = {len(x)}, mean = {x.mean():.3f}, median = {np.median(x):.3f}" for k, x in zip(names, groups))
+        two = len(names) == 2
+        if ta == "Ordinal":
+            r = stats.mannwhitneyu(*groups) if two else stats.kruskal(*groups)
+            test = f"Mann-Whitney U\nU = {r.statistic:.3f}" if two else f"Kruskal-Wallis\nH = {r.statistic:.3f}"
+            note = ""
+        else:
+            if any(np.ptp(x) == 0 for x in groups): return "A group has no variation, so this test cannot be used."
+            normal = all(stats.shapiro(x).pvalue >= 0.05 for x in groups)
+            lev = stats.levene(*groups).pvalue
+            if two:
+                r = stats.ttest_ind(*groups, equal_var=False)
+                test = f"Welch t-test\nt = {r.statistic:.3f}"
+            else:
+                r = stats.f_oneway(*groups)
+                test = f"One-way ANOVA\nF = {r.statistic:.3f}"
+            note = "\n\nAssumption checks\nShapiro-Wilk: " + ("no clear departure from normality." if normal else "at least one group may not be normal. Consider a rank-based test.")
+            note += f"\nLevene: {pv(lev)}."
+            if not two and lev < 0.05: note += " Variances differ, so interpret this ANOVA with caution."
+        if not two and r.pvalue < 0.05:
+            pairs_ = [(i, j) for i in range(len(names)) for j in range(i + 1, len(names))]
+            if ta == "Ordinal":
+                note += "\n\nPost-hoc: Mann-Whitney, Bonferroni adjusted\n" + "\n".join(f"{names[i]} vs {names[j]}: {pv(min(1, stats.mannwhitneyu(groups[i], groups[j]).pvalue * len(pairs_)))}" for i, j in pairs_)
+            else:
+                tk = stats.tukey_hsd(*groups)
+                note += "\n\nPost-hoc: Tukey HSD\n" + "\n".join(f"{names[i]} vs {names[j]}: difference = {groups[i].mean() - groups[j].mean():.3f}, {pv(tk.pvalue[i, j])}" for i, j in pairs_)
+        return f"{na} by {nb}\n{info}\n\n{test}, {pv(r.pvalue)}\n{verdict(r.pvalue, 'a difference between groups')}{note}"
+    want = d["want"]
+    if want == "regression" and not (ta == "Numeric" and tb == "Numeric"): return "Regression needs two numeric variables."
+    if want == "correlation" and not (ta in num and tb in num): return "Correlation needs numeric or ordinal variables."
+    if want == "chisq" and (ta != "Categorical" or tb != "Categorical"): return "Chi-square needs two categorical variables."
+    if ta in num and tb in num:
+        x, y = np.array(a, float), np.array(b, float)
+        if len(x) < 3 or np.ptp(x) == 0 or np.ptp(y) == 0: return "You need at least 3 pairs, and both variables must vary."
+        if "Ordinal" in (ta, tb):
+            r = stats.spearmanr(x, y)
+            return f"Spearman correlation\nrho = {r.statistic:.3f}, {pv(r.pvalue)}\n{verdict(r.pvalue, 'a relationship')}"
+        if want == "correlation":
+            r = stats.pearsonr(x, y)
+            return f"Pearson correlation\nr = {r.statistic:.3f}, {pv(r.pvalue)}\n{verdict(r.pvalue, 'a linear relationship')}\n\nCorrelation does not prove cause."
+        l = stats.linregress(x, y)
+        return (f"Simple linear regression\n{nb} = {l.intercept:.3f} + ({l.slope:.3f} x {na})\nR squared = {l.rvalue**2:.3f}\n"
+                f"Slope {pv(l.pvalue)}\n{verdict(l.pvalue, 'a linear relationship')}\n\nCheck a scatter plot and residuals before relying on this.")
+    if "Numeric" in (ta, tb): return "For numbers against categories, choose Compare groups."
+    rows, cols = sorted(set(a)), sorted(set(b))
+    if len(rows) < 2 or len(cols) < 2: return "Each variable needs at least 2 categories."
+    t = np.array([[pairs.count((i, j)) for j in cols] for i in rows])
+    r = stats.chi2_contingency(t, correction=False)
+    out = f"Chi-square test of independence (no Yates correction)\nChi-square = {r.statistic:.3f}, df = {r.dof}, {pv(r.pvalue)}\n{verdict(r.pvalue, 'an association')}"
+    if (r.expected_freq < 5).any(): out += "\n\nWarning: some expected counts are below 5, so this result may be unreliable."
+    return out
+</script>
+<script type="text/python" id="advanced">
+import json, warnings
+import numpy as np, pandas as pd
+from scipy import stats
+
+def advanced(text):
+    import statsmodels.api as sm, statsmodels.formula.api as smf
+    d = json.loads(text); m = d["method"]; names = d["names"]
+    Y, X, G, H = [[f"V{i}_" for i in d[k]] for k in ("y", "x", "g", "h")]
+    used = list(dict.fromkeys(Y + X + G + H))
+    if len(used) != len(Y + X + G + H): return "Use each variable in only one box."
+    df = pd.DataFrame({c: d["cols"][c[1:-1]] for c in used}).dropna()
+    numeric = {f"V{i}_" for i, t in enumerate(d["types"]) if t in ("Numeric", "Ordinal")}
+    for c in used:
+        if c in numeric: df[c] = pd.to_numeric(df[c])
+    def show(t):
+        for i in range(len(names) - 1, -1, -1): t = t.replace(f"C(V{i}_)", names[i]).replace(f"V{i}_", names[i])
+        return t
+    def need(ok, msg):
+        if not ok: raise ValueError(msg)
+    def nums(v): need(all(c in numeric for c in v), "The selected measurements must be numeric.")
+    def C(v): return [f"C({c})" for c in v]
+    def table(t): return t.round(4).fillna("").to_string()
+    try:
+        need(Y, "Choose the outcome or variables."); n = len(df); need(n > 3, "Not enough complete rows.")
+        head = f"n = {n} complete rows\n\n"; y = Y[0]
+        if m != "logistic" and m != "bayes": nums(Y)
+        if m in ("multiple", "bayesreg"):
+            need(X, "Choose predictors."); nums(X)
+            f = smf.ols(f"{y} ~ {' + '.join(X)}", df).fit(); ci = f.conf_int()
+            t = pd.DataFrame({"estimate": f.params, "std error": f.bse, "low 95%": ci[0], "high 95%": ci[1]})
+            if m == "multiple":
+                t["p"] = f.pvalues
+                out = f"Multiple linear regression\n{table(t)}\n\nR squared = {f.rsquared:.4f}, adjusted = {f.rsquared_adj:.4f}\nF = {f.fvalue:.4f}, p = {f.f_pvalue:.4g}"
+            else:
+                t["P(effect > 0)"] = stats.t.cdf(f.params / f.bse, f.df_resid)
+                out = f"Bayesian linear regression (flat prior)\n{table(t)}\n\nThe 95% columns are credible intervals under this prior."
+        elif m in ("twoway", "ancova", "rcbd", "latin"):
+            if m == "twoway":
+                need(len(X) >= 2, "Choose at least 2 factors."); rhs = " * ".join(C(X)); title = "Factorial ANOVA"
+            elif m == "ancova":
+                need(X and H, "Choose a factor and a covariate."); nums(H); rhs = " + ".join(C(X) + H); title = "ANCOVA"
+            elif m == "rcbd":
+                need(len(X) == 1 and G, "Choose one treatment and a block.")
+                need((pd.crosstab(df[X[0]], df[G[0]]) == 1).all().all(), "Each treatment must appear once in each block.")
+                rhs = " + ".join(C(X + G)); title = "Randomised complete block design"
+            else:
+                need(len(X) == 1 and G and H, "Choose treatment, row and column.")
+                for a, b in ((X[0], G[0]), (X[0], H[0]), (G[0], H[0])):
+                    q = pd.crosstab(df[a], df[b]); need(q.shape[0] == q.shape[1] and (q == 1).all().all(), "This is not a complete Latin square.")
+                rhs = " + ".join(C(X + G + H)); title = "Latin square ANOVA"
+            f = smf.ols(f"{y} ~ {rhs}", df).fit(); need(f.df_resid > 0, "No residual degrees of freedom. Each cell needs replicates.")
+            out = f"{title} (Type II sums of squares)\n{table(sm.stats.anova_lm(f, typ=2))}"
+            out += f"\n\nAssumption checks\nResidual normality (Shapiro-Wilk): p = {stats.shapiro(f.resid).pvalue:.4g}"
+            groups = [g_.to_numpy() for _, g_ in f.resid.groupby([df[c] for c in X]) if len(g_) > 1]
+            if len(groups) > 1: out += f"\nEqual variances (Levene on residuals): p = {stats.levene(*groups).pvalue:.4g}"
+            if m != "ancova":
+                for c in X:
+                    g_ = df.groupby(c)[y]; mean, size = g_.mean(), g_.size(); k = len(mean)
+                    if k < 3 or size.nunique() != 1: continue
+                    se = np.sqrt(f.mse_resid / size.iloc[0])
+                    out += f"\n\nTukey post-hoc for {c} (balanced groups; read with care if interaction is significant)"
+                    for i in range(k):
+                        for j in range(i + 1, k):
+                            diff = mean.iloc[i] - mean.iloc[j]
+                            out += f"\n{mean.index[i]} vs {mean.index[j]}: difference = {diff:.3f}, p = {stats.studentized_range.sf(abs(diff) / se, k, f.df_resid):.4f}"
+            if m == "ancova":
+                full = smf.ols(f"{y} ~ ({' + '.join(C(X))}) * ({' + '.join(H)})", df).fit()
+                out += f"\n\nEqual slopes check: p = {full.compare_f_test(f)[1]:.4g} (below 0.05 means ANCOVA is doubtful)"
+        elif m == "split":
+            need(len(X) == 1 and G and H, "Choose block, whole-plot factor and sub-plot factor.")
+            b, a, s = G[0], H[0], X[0]
+            sizes = df.groupby([b, a, s]).size()
+            need(len(sizes) == df[b].nunique() * df[a].nunique() * df[s].nunique() and (sizes == 1).all(), "The design must be balanced: one value per block and treatment combination.")
+            f = smf.ols(f"{y} ~ C({b}) + C({a}) + C({b}):C({a}) + C({s}) + C({a}):C({s})", df).fit()
+            t = sm.stats.anova_lm(f, typ=1); t["mean_sq"] = t.sum_sq / t.df
+            wp = f"C({b}):C({a})"
+            t.loc[f"C({a})", "F"] = t.loc[f"C({a})", "mean_sq"] / t.loc[wp, "mean_sq"]
+            t.loc[f"C({a})", "PR(>F)"] = stats.f.sf(t.loc[f"C({a})", "F"], t.loc[f"C({a})", "df"], t.loc[wp, "df"])
+            for r in (f"C({b})", wp): t.loc[r, ["F", "PR(>F)"]] = np.nan
+            out = f"Split-plot ANOVA\n{table(t)}\n\n{wp} is the whole-plot error. Residual is the sub-plot error."
+        elif m == "rm":
+            need(len(X) >= 1 and G, "Choose within-subject factors and the subject ID.")
+            r = sm.stats.AnovaRM(df, y, G[0], within=X).fit()
+            out = f"Repeated measures ANOVA\n{table(r.anova_table)}\n\nNo sphericity correction is applied."
+        elif m == "paired":
+            need(len(X) == 1, "Choose the second measurement."); nums(X)
+            r = stats.ttest_rel(df[y], df[X[0]]); diff = df[y] - df[X[0]]
+            out = f"Paired t-test\nMean difference = {diff.mean():.4f}\nt = {r.statistic:.4f}, df = {n-1}, p = {r.pvalue:.4g}"
+        elif m == "logistic":
+            need(X, "Choose predictors."); nums(X); lv = sorted(df[y].astype(str).unique())
+            need(len(lv) == 2, "The outcome needs exactly 2 categories.")
+            df["out01"] = (df[y].astype(str) == lv[1]).astype(int)
+            f = smf.logit(f"out01 ~ {' + '.join(X)}", df).fit(disp=0); need(f.mle_retvals["converged"], "The model did not converge.")
+            t = pd.DataFrame({"coef": f.params, "odds ratio": np.exp(f.params), "p": f.pvalues})
+            out = f"Logistic regression, modelling {names[int(y[1:-1])]} = {lv[1]}\n{table(t)}\n\nMcFadden R squared = {f.prsquared:.4f}"
+        elif m == "bayes":
+            if y in numeric and not X:
+                x = df[y].astype(float); se = x.std() / n**0.5; lo, hi = stats.t.interval(.95, n-1, x.mean(), se)
+                out = f"Bayesian mean (flat prior)\nPosterior mean = {x.mean():.4f}\n95% credible interval: {lo:.4f} to {hi:.4f}"
+            else:
+                need(not X, "Bayesian basics uses one variable only.")
+                lv = sorted(df[y].astype(str).unique()); need(len(lv) == 2, "Choose a numeric or two-category variable.")
+                k = int((df[y].astype(str) == lv[1]).sum()); post = stats.beta(1 + k, 1 + n - k); lo, hi = post.interval(.95)
+                out = f"Bayesian proportion of {lv[1]} (uniform prior)\nPosterior mean = {post.mean():.4f}\n95% credible interval: {lo:.4f} to {hi:.4f}"
+        elif m == "manova":
+            from statsmodels.multivariate.manova import MANOVA
+            need(len(Y) >= 2 and X, "Choose 2 or more outcomes and a factor.")
+            r = MANOVA.from_formula(f"{' + '.join(Y)} ~ {' + '.join(C(X))}", df).mv_test()
+            out = "MANOVA\n" + "\n\n".join(f"{k}\n{v['stat'].to_string()}" for k, v in r.results.items() if k != "Intercept")
+        elif m in ("pca", "factor", "cluster"):
+            need(len(Y) >= (3 if m == "factor" else 2), "Choose more variables.")
+            need((df[Y].std() > 0).all(), "Every variable must vary.")
+            Z = (df[Y] - df[Y].mean()) / df[Y].std()
+            if m == "cluster":
+                from sklearn.cluster import KMeans
+                from sklearn.metrics import silhouette_score
+                need(n >= 10, "Use at least 10 rows.")
+                fits = {k: KMeans(k, n_init=20, random_state=1).fit(Z) for k in range(2, 6)}
+                sc = {k: silhouette_score(Z, v.labels_) for k, v in fits.items()}; k = max(sc, key=sc.get)
+                g = df[Y].groupby(fits[k].labels_ + 1)
+                out = f"K-means cluster analysis (standardised)\nClusters chosen: {k}, silhouette = {sc[k]:.3f}\n\nSizes\n{g.size().to_string()}\n\nCluster means\n{g.mean().round(3).to_string()}"
+            else:
+                val, vec = np.linalg.eigh(np.corrcoef(Z.T)); val, vec = val[::-1], vec[:, ::-1]
+                if m == "pca":
+                    t = pd.DataFrame(vec, index=Y, columns=[f"PC{i+1}" for i in range(len(Y))])
+                    out = f"Principal component analysis\nEigenvalues: {np.round(val, 3).tolist()}\nVariance explained %: {np.round(100*val/val.sum(), 1).tolist()}\n\nEigenvectors\n{table(t)}"
+                else:
+                    from statsmodels.multivariate.factor import Factor
+                    k = max(1, min(int((val > 1).sum()), len(Y) - 2))
+                    r = Factor(df[Y].to_numpy(), n_factor=k, method="pa").fit()
+                    if k > 1: r.rotate("varimax")
+                    t = pd.DataFrame(r.loadings, index=Y, columns=[f"F{i+1}" for i in range(k)])
+                    out = f"Factor analysis (principal axis{', varimax' if k > 1 else ''})\nFactors: {k}\n{table(t)}"
+        elif m == "lda":
+            from sklearn.discriminant_analysis import LinearDiscriminantAnalysis as LDA
+            from sklearn.model_selection import cross_val_score
+            need(len(X) == 1, "Choose one grouping variable."); g = df[X[0]].astype(str)
+            need(g.nunique() >= 2 and g.value_counts().min() >= 5, "Each group needs at least 5 rows.")
+            acc = cross_val_score(LDA(), df[Y], g, cv=5).mean(); fit = LDA().fit(df[Y], g)
+            t = pd.DataFrame(fit.coef_, columns=Y, index=fit.classes_ if len(fit.classes_) > 2 else [fit.classes_[1]])
+            out = f"Linear discriminant analysis\nCross-validated accuracy = {100*acc:.1f}%\n\nCoefficients\n{table(t)}"
+        elif m == "series":
+            from statsmodels.tsa.arima.model import ARIMA
+            from statsmodels.tsa.stattools import adfuller
+            x = df[y].to_numpy(float); need(n >= 30 and x.std() > 0, "Use at least 30 values in time order.")
+            diff = int(adfuller(x)[1] > 0.05)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                fits = [((p, diff, q), ARIMA(x, order=(p, diff, q)).fit()) for p in range(3) for q in range(3)]
+            o, f = min(fits, key=lambda z: z[1].aic)
+            out = f"Time series: ARIMA{o}, AIC = {f.aic:.2f}\nNext 5 forecasts: {np.round(f.forecast(5), 3).tolist()}\nRows must be in time order with no gaps. No seasonal terms."
+        return show(head + out)
+    except ValueError as e:
+        return str(e)
+    except Exception as e:
+        return "This analysis could not run on these variables. " + type(e).__name__
+</script>
+</body>
+</html>
