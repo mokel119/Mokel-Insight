@@ -734,7 +734,7 @@ if(SUPABASE_URL && SUPABASE_KEY){
     try{
       const db = await ready;
       const {data, error} = await db.auth.signUp({email:$('remail').value.trim(), password:$('rpass').value,
-        options:{data:{full_name:$('rname').value.trim()}}});
+        options:{emailRedirectTo: location.origin + location.pathname, data:{full_name:$('rname').value.trim()}}});
       if(error) rmsg.textContent = error.message;
       else if(!data.session) rmsg.textContent = 'Check your email to confirm your account, then log in.';
       else { rmsg.textContent = ''; e.target.reset(); await signedIn(db, data.user); }
