@@ -98,9 +98,9 @@ fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 .8rem}
 <button class="btn">Log in</button><p id="lmsg" role="alert"></p></form>
 <button class="btn alt" type="button" id="googleLogin">Continue with Google</button>
 <p><a href="#forgot-password">Forgot your password?</a></p><p>New here? <a href="#register">Register</a></p></section>
-<section data-view="forgot-password" hidden><h1>Reset your password</h1><p>Enter the email address linked to your account. We will send you a password-reset link.</p>
-<form id="forgotForm"><label class="field">Email<input id="forgotEmail" type="email" required autocomplete="email"></label><button class="btn">Send reset link</button><p id="forgotMsg" role="status"></p></form><p><a href="#login">Back to login</a></p></section>
-<section data-view="reset-password" hidden><h1>Choose a new password</h1><p>Enter a new password for your account.</p>
+<section data-view="forgot-password" hidden><h1>Reset your password</h1><p>Enter the email address linked to your Mokel Insight account. We will send you a secure reset link.</p>
+<form id="forgotForm"><label class="field">Email<input id="forgotEmail" type="email" required autocomplete="email"></label><button class="btn">Send reset link</button><p id="forgotMsg" role="alert"></p></form><p><a href="#login">Back to login</a></p></section>
+<section data-view="reset-password" hidden><h1>Create a new password</h1><p>Choose a new password for your Mokel Insight account.</p>
 <form id="resetForm"><label class="field">New password<input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></label><label class="field">Confirm new password<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn">Update password</button><p id="resetMsg" role="alert"></p></form></section>
 <section data-view="dash" hidden>
 <div class="welcome"><h1 id="hello"></h1><p>Your research workspace is ready.</p><a class="btn" href="#lab">Start an analysis</a></div>
@@ -761,7 +761,7 @@ if(SUPABASE_URL && SUPABASE_KEY){
       const {data, error} = await db.auth.signUp({email:$('remail').value.trim(), password:$('rpass').value,
         options:{emailRedirectTo: location.origin + location.pathname, data:{full_name:$('rname').value.trim()}}});
       if(error) rmsg.textContent = error.message;
-      else if(!data.session){ rmsg.textContent = 'Check your email and open the confirmation link. If your email also includes a code, you can enter it below.'; askCode($('remail').value.trim()); }
+      else if(!data.session){ rmsg.textContent = 'Enter the code sent to your email, below.'; askCode($('remail').value.trim()); }
       else { rmsg.textContent = ''; e.target.reset(); await signedIn(db, data.user); }
     }catch(err){ rmsg.textContent = 'Could not reach the server. Try again.'; }
   };
@@ -792,59 +792,56 @@ if(SUPABASE_URL && SUPABASE_KEY){
       $('lmsg').textContent = ''; e.target.reset(); await signedIn(db, data.user);
     }catch(err){ $('lmsg').textContent = 'Could not reach the server. Try again.'; }
   };
-  // Google OAuth: the browser returns to this site's root path after Google sign-in.
+  // Google OAuth sign-in. Supabase returns users to the published Mokel Insight site.
   $('googleLogin').onclick = async () => {
-    $('lmsg').textContent = 'Opening Google sign-in...';
+    $('lmsg').textContent = 'Connecting to Google...';
     try{
       const db = await ready;
-      const {error} = await db.auth.signInWithOAuth({
-        provider:'google',
-        options:{redirectTo: location.origin + location.pathname}
-      });
+      const {error} = await db.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.origin + location.pathname}});
       if(error) $('lmsg').textContent = error.message;
-    }catch(err){ $('lmsg').textContent = 'Google sign-in could not start. Please try again.'; }
+    }catch(err){ $('lmsg').textContent = 'Google sign-in could not start. Check your connection and try again.'; }
   };
-
-  // Send a password-recovery email. The redirect returns to this app's reset screen.
+  // Send the recovery link back to this same index.html file.
   $('forgotForm').onsubmit = async e => {
     e.preventDefault(); $('forgotMsg').textContent = 'Sending reset link...';
     try{
       const db = await ready;
-      const {error} = await db.auth.resetPasswordForEmail($('forgotEmail').value.trim(), {
-        redirectTo: location.origin + location.pathname + '?auth=reset-password'
-      });
-      $('forgotMsg').textContent = error ? error.message : 'If an account exists for that email, a password-reset link has been sent. Check your inbox and spam folder.';
-    }catch(err){ $('forgotMsg').textContent = 'Could not send the reset link. Please try again.'; }
+      const redirectTo = location.origin + location.pathname + '?auth=reset-password';
+      const {error} = await db.auth.resetPasswordForEmail($('forgotEmail').value.trim(), {redirectTo});
+      $('forgotMsg').textContent = error ? error.message : 'Reset link sent. Check your email, including the spam folder.';
+      if(!error) e.target.reset();
+    }catch(err){ $('forgotMsg').textContent = 'Could not send the reset link. Check your connection and try again.'; }
   };
-
-  // Supabase emits PASSWORD_RECOVERY after a valid recovery link is opened.
-  dbAuthRecoveryListener();
-  function dbAuthRecoveryListener(){
+  // Supabase emits PASSWORD_RECOVERY after the recovery link establishes a session.
+  dbAuthRecoveryHandler();
+  function dbAuthRecoveryHandler(){
     ready.then(db => {
-      db.auth.onAuthStateChange((event, session) => {
+      db.auth.onAuthStateChange((event) => {
         if(event === 'PASSWORD_RECOVERY'){
-          location.hash = 'reset-password';
-          $('resetMsg').textContent = 'Enter and confirm your new password.';
+          if(new URLSearchParams(location.search).get('auth') !== 'reset-password') history.replaceState({}, '', location.pathname + '?auth=reset-password#reset-password');
+          else if(location.hash !== '#reset-password') location.hash = 'reset-password';
+          route();
         }
       });
     }).catch(() => {});
   }
-
   $('resetForm').onsubmit = async e => {
     e.preventDefault();
     const password = $('newPassword').value;
     if(password !== $('confirmPassword').value){ $('resetMsg').textContent = 'The passwords do not match.'; return; }
+    if(password.length < 8){ $('resetMsg').textContent = 'Use at least 8 characters.'; return; }
     $('resetMsg').textContent = 'Updating password...';
     try{
       const db = await ready;
-      const {data, error} = await db.auth.updateUser({password});
+      const {error} = await db.auth.updateUser({password});
       if(error){ $('resetMsg').textContent = error.message; return; }
-      e.target.reset(); $('resetMsg').textContent = 'Your password has been updated. Please log in with your new password.';
-      await db.auth.signOut();
+      $('resetMsg').textContent = 'Password updated. Returning to login...';
+      await db.auth.signOut({scope:'local'});
+      history.replaceState({}, '', location.pathname + '#login');
       location.hash = 'login';
-    }catch(err){ $('resetMsg').textContent = 'Could not update your password. Open the latest reset email and try again.'; }
+      route();
+    }catch(err){ $('resetMsg').textContent = 'Could not update the password. Open the latest reset email and try again.'; }
   };
-
   $('out').onclick = async () => { const db = await ready; await db.auth.signOut(); location.hash = ''; location.reload(); };
   async function send(table, row, msg, ok){
     msg.textContent = 'Sending...';
