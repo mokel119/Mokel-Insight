@@ -102,7 +102,7 @@ fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 .8rem}
 <form id="reg"><label class="field">Full name<input id="rname" required autocomplete="name"></label>
 <label class="field">Email<input id="remail" type="email" required autocomplete="email"></label>
 <label class="field">Password<input id="rpass" type="password" minlength="8" required autocomplete="new-password"></label>
-<button class="btn">Register</button></form><button class="btn alt" type="button" id="googleSignup">Continue with Google</button><p id="gmsg" role="alert"></p><p>Preview only: your password is not saved or checked yet. Already registered? <a href="#login">Log in</a></p></section>
+<button class="btn">Register</button></form><button class="btn alt" type="button" id="googleSignup">Continue with Google</button><p id="gmsg" role="alert"></p><p id="regnote">Preview only: your password is not saved or checked yet. Already registered? <a href="#login">Log in</a></p></section>
 <section data-view="login" hidden><h1>Welcome back</h1>
 <form id="login"><label class="field">Email<input id="lemail" type="email" required autocomplete="email"></label>
 <label class="field">Password<input id="lpass" type="password" required autocomplete="current-password"></label>
@@ -462,6 +462,11 @@ function enter(name){
   user = name;
   $('hello').textContent = 'Welcome, ' + name;
   $('account').textContent = 'My page'; $('bname').value = name;
+  if(!$('mout')){
+    const a = document.createElement('a'); a.id = 'mout'; a.href = '#'; a.textContent = 'Log out';
+    a.onclick = e => { e.preventDefault(); $('out').click(); };
+    $('account').after(a);
+  }
   location.replace('#dash'); route();
 }
 $('reg').onsubmit = e => {
@@ -764,7 +769,7 @@ if(SUPABASE_URL && SUPABASE_KEY){
     const resetting = new URLSearchParams(location.search).get('auth') === 'reset-password';
     if(data.session && !resetting) signedIn(db, data.session.user);
   }).catch(() => $('lmsg').textContent = 'Could not reach the server. Check your connection.');
-  $('rpass').closest('section').querySelector('form + p').textContent = 'Your account is stored securely. Already registered? Use Log in from the menu.';
+  $('regnote').textContent = 'Your account is stored securely. Already registered? Use Log in from the menu.';
   const rmsg = document.createElement('p'); rmsg.setAttribute('role','alert'); $('reg').appendChild(rmsg);
   $('reg').onsubmit = async e => {
     e.preventDefault(); rmsg.textContent = 'Creating your account...';
@@ -859,7 +864,13 @@ if(SUPABASE_URL && SUPABASE_KEY){
   try{
     if(sessionStorage.getItem('mokel-reset')){ $('lmsg').textContent = 'Password updated. Log in with your new password.'; sessionStorage.removeItem('mokel-reset'); }
   }catch(x){}
-  $('out').onclick = async () => { const db = await ready; await db.auth.signOut(); location.hash = ''; location.reload(); };
+  $('out').onclick = async () => {
+    $('out').disabled = true; $('out').textContent = 'Logging out...';
+    try{ await (await ready).auth.signOut({scope:'local'}); }catch(e){ console.error(e); }
+    // Remove the saved session even if the network failed
+    try{ Object.keys(localStorage).filter(k => k.startsWith('sb-')).forEach(k => localStorage.removeItem(k)); }catch(e){}
+    location.replace(location.pathname);
+  };
   async function send(table, row, msg, ok){
     msg.textContent = 'Sending...';
     try{
