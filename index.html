@@ -111,6 +111,7 @@ fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 .8rem}
 <p>Fonts and statistics libraries are downloaded from third-party services, which can see your IP address. Booking and feedback are sent only when you send the email yourself. This notice will change when online accounts are added.</p><a class="btn" href="#home">Home</a></section>
 <section data-view="feedback" hidden><h1>Feedback</h1><p>Tell us what worked and what did not. Do not include private research data.</p>
 <label class="field">Your message<textarea id="fb" rows="4"></textarea></label><button class="btn" id="fbsend">Prepare email</button><p id="fbmsg" role="status"></p><a href="#home">Home</a></section>
+<section data-view="director" hidden><h1>Director portal</h1><p id="dmsg">Portal figures.</p><div id="dstats" class="tiles"></div><p><button class="btn" id="drefresh">Refresh</button><a class="btn alt" href="#dash">My page</a></p></section>
 <section data-view="sessions" hidden>
 <h1>Book a session</h1><p>Tell us what you need help with. Your email app will open so you can send the request.</p>
 <form id="book"><label class="field">Your name<input id="bname" required></label>
@@ -426,8 +427,8 @@ function route(){
   document.querySelector('.bar details').open = false;
   const part = ['services','how','plans','about','contact'].includes(v) ? v : '';
   if(part) v = 'home';
-  if(!['home','register','login','dash','lab','sessions','privacy','feedback'].includes(v)) v = 'home';
-  if((v === 'lab' || v === 'dash') && !user){ location.replace('#login'); return; }
+  if(!['home','register','login','dash','lab','sessions','privacy','feedback','director'].includes(v)) v = 'home';
+  if((v === 'lab' || v === 'dash' || v === 'director') && !user){ location.replace('#login'); return; }
   if((v === 'login' || v === 'register') && user){ location.replace('#dash'); return; }
   document.querySelectorAll('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
   document.querySelector('footer:not(#contact)').hidden = v === 'home';
@@ -722,6 +723,24 @@ if(SUPABASE_URL && SUPABASE_KEY){
       db.from('analyses').select('result').order('id', {ascending:false}).limit(20)]);
     past = (h.data || []).reverse().map(x => x.result); saved = past.length;
     uid = u.id; showHistory(); enter(p.data?.full_name || u.email);
+    const beat = () => db.rpc('touch').then(() => {});
+    beat(); setInterval(() => document.hidden || beat(), 60000);
+    async function load_(){
+      const {data, error} = await db.rpc('director_stats');
+      if(error) return false;
+      $('dstats').textContent = '';
+      for(const [k,v] of Object.entries(data)){
+        const d = document.createElement('div'), n = document.createElement('span');
+        n.textContent = v; d.append(n, k); $('dstats').appendChild(d);
+      }
+      $('dmsg').textContent = 'Updated ' + new Date().toLocaleTimeString();
+      return true;
+    }
+    $('drefresh').onclick = load_;
+    if(await load_() && !$('dlink')){
+      const a = document.createElement('a'); a.id = 'dlink'; a.className = 'btn alt'; a.href = '#director'; a.textContent = 'Director portal';
+      $('hello').parentElement.appendChild(a);
+    }
   }
   ready.then(async db => {
     const {data} = await db.auth.getSession();
@@ -736,10 +755,28 @@ if(SUPABASE_URL && SUPABASE_KEY){
       const {data, error} = await db.auth.signUp({email:$('remail').value.trim(), password:$('rpass').value,
         options:{emailRedirectTo: location.origin + location.pathname, data:{full_name:$('rname').value.trim()}}});
       if(error) rmsg.textContent = error.message;
-      else if(!data.session) rmsg.textContent = 'Check your email to confirm your account, then log in.';
+      else if(!data.session){ rmsg.textContent = 'Enter the code sent to your email, below.'; askCode($('remail').value.trim()); }
       else { rmsg.textContent = ''; e.target.reset(); await signedIn(db, data.user); }
     }catch(err){ rmsg.textContent = 'Could not reach the server. Try again.'; }
   };
+  // Email code confirmation
+  function askCode(email){
+    let box = $('otp');
+    if(!box){
+      box = document.createElement('form'); box.id = 'otp';
+      box.innerHTML = '<label class="field">Code from your email<input id="code" inputmode="numeric" autocomplete="one-time-code" required></label><button class="btn">Confirm code</button><p id="cmsg" role="alert"></p>';
+      $('reg').after(box);
+    }
+    box.onsubmit = async e => {
+      e.preventDefault(); $('cmsg').textContent = 'Checking...';
+      try{
+        const db = await ready;
+        const {data, error} = await db.auth.verifyOtp({email, token:$('code').value.trim(), type:'email'});
+        if(error){ $('cmsg').textContent = 'That code is wrong or has expired.'; return; }
+        box.remove(); rmsg.textContent = ''; $('reg').reset(); await signedIn(db, data.user);
+      }catch(err){ $('cmsg').textContent = 'Could not reach the server. Try again.'; }
+    };
+  }
   $('login').onsubmit = async e => {
     e.preventDefault(); $('lmsg').textContent = 'Logging in...';
     try{
