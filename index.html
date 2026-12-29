@@ -117,13 +117,16 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 }
 .deskmenu{display:none}
 @media screen and (min-width:800px){.deskmenu{display:flex;gap:1.6rem}header.bar .deskmenu a{color:#1c0f36;font-weight:700;font-size:.92rem}a[href="#privacy"],a[href="#feedback"]{color:#5f35b5}}
+#chip{margin:0 .6rem;padding:.5rem .8rem;border:1px solid #b79cff;border-radius:10px;font-size:.82rem}#chip[hidden]{display:none}#chip button{background:none;border:0;color:inherit;font-size:1rem;cursor:pointer}
+#mic{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #3d2b66;background:transparent;color:#f1ecff;cursor:pointer}#mic.on{background:#d33b4f}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
 <button type="button" class="fab" id="wa" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button><button type="button" class="fab" id="open" aria-label="AI Bot"><svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><defs><linearGradient id="mkGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cdb8ff"/></linearGradient></defs><path d="M32 16V8" stroke="#ffb547" stroke-width="3"/><circle cx="32" cy="7" r="4" fill="#ffb547"/><rect x="4" y="28" width="8" height="16" rx="4" fill="#b79cff"/><rect x="52" y="28" width="8" height="16" rx="4" fill="#b79cff"/><rect x="9" y="16" width="46" height="40" rx="17" fill="url(#mkGrad)"/><rect x="15" y="25" width="34" height="20" rx="10" fill="#22163d"/><circle cx="25" cy="34" r="4" fill="#5ff0e0"/><circle cx="39" cy="34" r="4" fill="#5ff0e0"/><path d="M26 50q6 4 12 0" fill="none" stroke="#5b33b0" stroke-width="3" stroke-linecap="round"/></svg></button>
 <div id="chat" role="dialog" aria-label="Mokel Assistant" hidden><header>Mokel Assistant<button type="button" id="shut" aria-label="Close">✕</button></header><div id="log" aria-live="polite"></div>
-<form id="ask"><label for="cfile" aria-label="Attach data" style="font-size:1.4rem;cursor:pointer">📎</label><input type="file" id="cfile" accept=".csv,.xlsx,.xls" hidden><input id="q" placeholder="Type your question" aria-label="Your question"><button class="btn" style="margin:0">Send</button></form></div>
+<div id="chip" role="status" hidden></div>
+<form id="ask"><label for="cfile" aria-label="Attach data" style="font-size:1.4rem;cursor:pointer">📎</label><input type="file" id="cfile" accept=".csv,.xlsx,.xls" hidden><button type="button" id="mic" aria-label="Speak your question"><i class="fa-solid fa-microphone" aria-hidden="true"></i></button><input id="q" placeholder="Type your question" aria-label="Your question"><button class="btn" style="margin:0">Send</button></form></div>
 <div id="splash"><div>Mokel<br>Data and Analytics<i></i></div></div>
 <header class="bar"><a class="logo" href="#home"><i>M</i>MOKEL</a><div class="deskmenu"><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a></div><div class="right"><a class="book" href="#sessions">Book a session</a><details><summary aria-label="Menu">☰</summary><div class="menu"><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a><a href="#sessions">Book a session</a><a href="#login" id="account">Log in</a></div></details></div></header>
 <div data-view="home" style="background:#FFFFFF;color:#1C0F36"><section style="background:linear-gradient(#1C0F36,#35205F);color:#FFFFFF"><div style="padding:48px 24px 0;display:flex;flex-direction:column;gap:20px"><div style="color:#FFB547;font-size:12px;font-weight:800;letter-spacing:.24em">DATA · CLARITY · DECISIONS</div><h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:34px;line-height:1.02;letter-spacing:-.025em">Every number<br>has a <em style="color:#FFB547">story.</em></h1><p style="margin:0;line-height:1.75;color:#D9CEF2">We help students, researchers and organisations read theirs with confidence.</p><a href="#login" style="display:block;text-align:center;padding:17px;border-radius:40px;border:1px solid #FFB547;background:#FFB547;color:#1C0F36;font-weight:800;text-decoration:none">Log in</a><a href="#register" style="display:block;text-align:center;padding:17px;border-radius:40px;border:1px solid #7C68A8;background:transparent;color:#FFFFFF;font-weight:800;text-decoration:none">Register</a></div><svg role="img" aria-label="Bell curves layered like hills under a setting sun" viewBox="0 0 390 330" style="display:block;width:100%"><circle cx="280" cy="112" r="66" fill="#FFB547"/><circle cx="280" cy="112" r="86" fill="none" stroke="#FFB547" stroke-opacity=".35"/><circle cx="280" cy="112" r="108" fill="none" stroke="#FFB547" stroke-opacity=".15" stroke-dasharray="2 8"/><g fill="#FFFFFF"><circle cx="34" cy="70" r="2"/><circle cx="70" cy="112" r="3"/><circle cx="112" cy="58" r="2"/><circle cx="158" cy="92" r="2"/><circle cx="214" cy="40" r="3"/><circle cx="352" cy="142" r="2"/><circle cx="322" cy="36" r="2"/><circle cx="56" cy="170" r="2"/></g><path d="M0 270C40 270 75 120 130 120S220 270 390 270V330H0Z" fill="#7A4BD0"/><path d="M0 292C182 292 217 164 272 164S362 292 390 292V330H0Z" fill="#FF7A66"/><path d="M0 312C80 312 115 202 170 202S260 312 390 312V330H0Z" fill="#3B2170"/><path d="M0 312C80 312 115 202 170 202S260 312 390 312" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><path d="M170 202V330" stroke="#FFFFFF" stroke-dasharray="3 6"/><text x="180" y="228" fill="#FFFFFF" font-size="16" font-style="italic">μ</text><path d="M0 330C160 330 195 282 250 282S340 330 390 330V330H0Z" fill="#F6F1FF"/></svg></section><section id="services" style="padding:40px 22px;background:#F6F1FF"><h2 style="margin:0 0 20px;font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.2;color:#1C0F36">What we do</h2><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Analyse your data</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">The right test, clearly explained.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Use Mokel Insight</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Upload, run and download results.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Learn statistics</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Practical, hands-on training.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Get expert advice</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Support for surveys and research.</span></div></li></ul></section><section id="how" style="padding:60px 22px;background:#1C0F36;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#B99CF5;text-align:center">HOW IT WORKS</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#FFFFFF">From question to answer</h2><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">01</div><h3 style="margin:10px 0 6px">Tell us your question</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">What do you want to find out?</p></div><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">02</div><h3 style="margin:10px 0 6px">Share your data</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">We check every variable first.</p></div><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">03</div><h3 style="margin:10px 0 6px">Get clear results</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">Tables, charts and plain explanations.</p></div><svg aria-hidden="true" viewBox="0 0 390 90" style="display:block;width:100%"><path d="M0 80C90 80 120 8 195 8S300 80 390 80" fill="none" stroke="#8B63D6" stroke-width="2"/><path d="M0 88C110 88 140 34 215 34S310 70 390 62" fill="none" stroke="#8B63D6" stroke-width="2" stroke-dasharray="3 7"/><g fill="#8B63D6"><circle cx="70" cy="56" r="5"/><circle cx="130" cy="30" r="3"/><circle cx="195" cy="8" r="7"/><circle cx="268" cy="44" r="4"/><circle cx="330" cy="72" r="5"/></g></svg></section><section id="plans" style="padding:60px 22px;background:#FFFFFF;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#7443C9;text-align:center">FLEXIBLE PACKAGES</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#231542">Choose the support you need</h2><div style="border:1px solid #E7E2F4;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Normal</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Essential analysis</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Data checks</li><li>Descriptive statistics</li><li>Summary report</li></ul></div><div style="border:2px solid #7443C9;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Medium</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Deeper answers</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Everything in Normal</li><li>Hypothesis tests and charts</li><li>One review session</li></ul></div><div style="border:1px solid #E7E2F4;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Premium</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Full research support</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Everything in Medium</li><li>Advanced modelling</li><li>Guidance on presenting findings</li></ul></div></section><section id="about" style="padding:60px 22px;background:#FFFFFF;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#7443C9;text-align:center">ABOUT MOKEL</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#231542">Clear analysis, honest answers</h2><p style="margin:0;text-align:center;line-height:1.75;color:#655F7A">We turn research and organisational data into clear, dependable answers.</p><div style="background:linear-gradient(135deg,#5F35B5,#38206F);border-radius:30px;padding:34px 26px;color:#FFFFFF;display:flex;flex-direction:column;gap:16px;margin-top:24px"><h2 style="margin:0;font-size:22px;line-height:1.15">Bring your data. Leave with understanding.</h2><a href="#sessions" style="display:block;text-align:center;padding:16px;border-radius:14px;border:1px solid #FFFFFF;background:#FFFFFF;color:#5F35B5;font-weight:800;text-decoration:none">Book a session</a></div></section><p style="text-align:center;padding:0 1rem"><a href="#privacy">Privacy notice</a> · <a href="#feedback">Send feedback</a></p><footer id="contact" style="background:#1D1430;color:#CFC6E6;padding:36px 22px;line-height:2;font-size:14px"><strong style="color:#FFFFFF">MOKEL INSIGHT</strong><br>Email: Mokelinsight@gmail.com<br>WhatsApp: 09012052217<br>Address: Nigeria<div style="border-top:1px solid #4A3D6B;margin-top:16px;padding-top:12px">© 2026 Mokel Insight. All rights reserved.</div></footer></div>
@@ -756,31 +759,66 @@ async function answer(q){
 }
 $('ask').onsubmit = e => {
   e.preventDefault();
-  const q = $('q').value.trim(); if(!q) return;
+  const q = $('q').value.trim() || ($('chip').hidden ? '' : 'Describe my data and suggest suitable analyses.'); if(!q) return;
   say(q, true); $('q').value = ''; answer(q);
 };
 
 // CSV and Excel files, from the page or the chat
-function readData(f, done){
-  if(/\.xlsx?$/i.test(f.name)){
-    const go = () => f.arrayBuffer().then(b => {
-      const wb = XLSX.read(b);
-      load(XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]])); done();
-    }).catch(() => $('msg').textContent = 'Could not read that Excel file.');
-    if(window.XLSX) return go();
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-    s.onload = go; s.onerror = () => say('Excel support did not load. Check your connection or upload CSV.');
-    document.head.appendChild(s);
-  } else f.text().then(t => { load(t); done(); });
+const loadScript = src => new Promise((ok, fail) => {
+  const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+});
+async function readData(f, buffer){
+  if(!/\.(csv|xlsx|xls)$/i.test(f.name) && !/csv|excel|spreadsheet/i.test(f.type)) throw new Error('Choose a CSV or Excel file.');
+  let text;
+  if(/\.xlsx?$/i.test(f.name) || /excel|spreadsheetml/i.test(f.type)){
+    if(!window.XLSX) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')
+      .catch(() => { throw new Error('Excel support did not load. Check your connection or upload CSV.'); });
+    const wb = XLSX.read(buffer);
+    text = XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]]);
+  } else text = new TextDecoder().decode(buffer);
+  load(text);
+  if($('work').hidden) throw new Error($('msg').textContent || 'The file needs one header row, then data.');
 }
-$('file').onchange = e => { if(e.target.files[0]) readData(e.target.files[0], () => {}); e.target.value = ''; };
-$('cfile').onchange = e => {
-  const f = e.target.files[0]; e.target.value = '';
+// Read the file before clearing the picker (some phones lose access afterwards)
+async function pickFile(input, ok, fail){
+  const f = input.files[0];
   if(!f) return;
-  if(!user) return say('Please log in before attaching data.');
-  rows = []; readData(f, () => { if($('work').hidden) return say('I could not read that file. It needs one header row, then data.'); say(inspect()); talk = []; answer('I attached my data. Briefly describe it, suggest a suitable design and analyses, and ask me what you need to know.'); });
+  try{
+    const buffer = await f.arrayBuffer();
+    input.value = '';
+    await readData(f, buffer); ok(f);
+  }catch(err){ input.value = ''; console.error(err); fail(err.message || 'Could not read that file.'); }
+}
+$('file').onchange = e => pickFile(e.target, () => {}, m => $('msg').textContent = m);
+function chip(name){
+  const c = $('chip'); c.textContent = ''; c.hidden = !name;
+  if(!name) return;
+  const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label','Remove file');
+  x.onclick = () => { rows = []; headers = []; types = []; $('work').hidden = true; talk = []; chip(''); };
+  c.append(`📄 ${name} loaded: ${rows.length} rows, ${headers.length} columns `, x);
+}
+$('cfile').onchange = e => {
+  if(!user){ e.target.value = ''; return say('Please log in before attaching data.'); }
+  $('chip').hidden = false; $('chip').textContent = 'Loading file...';
+  pickFile(e.target, f => { talk = []; chip(f.name); $('q').placeholder = 'Ask about your file'; }, m => { chip(''); say(m); });
 };
+// Microphone: speech to text, then send
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+let listening = null;
+$('mic').onclick = () => {
+  if(listening) return listening.stop();
+  if(!Speech) return say('Voice typing is not supported in this browser. Try Chrome.');
+  const r = new Speech(); let heard = '';
+  r.lang = 'en-NG'; r.interimResults = true;
+  r.onresult = e => { heard = [...e.results].map(x => x[0].transcript).join(''); $('q').value = heard; };
+  r.onerror = e => say(e.error === 'not-allowed' ? 'Allow microphone access in your browser, then try again.' : 'I did not catch that. Please try again.');
+  r.onend = () => {
+    listening = null; $('mic').classList.remove('on');
+    if(heard.trim() && !$('chat').hidden) $('ask').requestSubmit();
+  };
+  listening = r; $('mic').classList.add('on'); r.start();
+};
+$('shut').addEventListener('click', () => { if(listening) listening.abort(); });
 
 // ---- Database (Supabase) ----
 // Paste your project URL and publishable (anon) key. NEVER paste the secret or service_role key.
