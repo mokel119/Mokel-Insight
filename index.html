@@ -805,54 +805,55 @@ $('cfile').onchange = e => {
   $('chip').hidden = false; $('chip').textContent = 'Loading file...';
   pickFile(e.target, f => { talk = []; chip(f.name); $('q').placeholder = 'Ask about your file'; }, m => { chip(''); say(m); });
 };
-// Microphone: record until tapped again, transcribe, and leave the text for the person to send
-let recorder = null;
-async function toWav(blob){
-  const ac = new (window.AudioContext || window.webkitAudioContext)();
-  const src = await ac.decodeAudioData(await blob.arrayBuffer()); ac.close();
-  const off = new OfflineAudioContext(1, Math.ceil(src.duration * 16000), 16000);
-  const node = off.createBufferSource(); node.buffer = src; node.connect(off.destination); node.start();
-  const data = (await off.startRendering()).getChannelData(0);
-  const v = new DataView(new ArrayBuffer(44 + data.length * 2));
-  const text = (at, t) => [...t].forEach((c,i) => v.setUint8(at+i, c.charCodeAt(0)));
-  text(0,'RIFF'); v.setUint32(4, 36 + data.length*2, true); text(8,'WAVE'); text(12,'fmt ');
-  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,16000,true);
-  v.setUint32(28,32000,true); v.setUint16(32,2,true); v.setUint16(34,16,true); text(36,'data'); v.setUint32(40, data.length*2, true);
-  data.forEach((x,i) => v.setInt16(44+i*2, Math.max(-1, Math.min(1, x)) * 32767, true));
-  return new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(new Blob([v.buffer])); });
+// Microphone: words appear while you speak; nothing is sent until you press Send
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+let voice = null;
+const terms = t => t.replace(/\ba ?nova\b|\ban over\b/gi,'ANOVA').replace(/\bman ?ova\b|\bmanoeuvre\b|\bmaneuver\b/gi,'MANOVA')
+  .replace(/\ban ?cova\b/gi,'ANCOVA').replace(/\bk(ai|y|i)[ -]?square\b/gi,'chi-square').replace(/\bsplit ?plot\b/gi,'split-plot');
+function fit(){ const q = $('q'); q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight + 2, 130) + 'px'; q.scrollTop = q.scrollHeight; }
+function stopVoice(note){
+  if(!voice) return;
+  const v = voice; voice = null;
+  v.rec.onresult = v.rec.onend = v.rec.onerror = null;
+  try{ v.rec.abort(); }catch(e){}
+  $('mic').classList.remove('on'); $('mic').innerHTML = '<i class="fa-solid fa-microphone" aria-hidden="true"></i>';
+  $('mic').setAttribute('aria-label','Speak your question');
+  $('voice').hidden = !note; $('voice').textContent = note || '';
 }
-function micState(state){
-  $('mic').classList.toggle('on', state === 'recording');
-  $('mic').disabled = state === 'busy';
-  $('voice').hidden = !state;
-  $('voice').textContent = state === 'recording' ? 'Recording... tap the microphone when you finish.' : state === 'busy' ? 'Turning your speech into text...' : '';
-}
-$('mic').onclick = async () => {
-  if(recorder) return recorder.stop();
-  if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return say('Recording is not supported in this browser. Try Chrome.');
-  let stream;
-  try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
-  catch(e){ return say('Allow microphone access in your browser, then try again.'); }
-  const parts = [], rec = new MediaRecorder(stream);
-  const limit = setTimeout(() => rec.stop(), 120000);   // 2 minutes at most
-  rec.ondataavailable = e => parts.push(e.data);
-  rec.onstop = async () => {
-    clearTimeout(limit); stream.getTracks().forEach(t => t.stop()); recorder = null;
-    if(rec.cancelled) return micState('');
-    micState('busy');
-    try{
-      const audio = await toWav(new Blob(parts, {type: rec.mimeType}));
-      const r = await fetch(SUPABASE_URL + '/functions/v1/mokel-bot', {method:'POST',
-        headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:JSON.stringify({audio})});
-      const d = await r.json();
-      if(!d.transcript) throw new Error(d.error || r.status);
-      $('q').value = ($('q').value.trim() + ' ' + d.transcript.trim()).trim();   // you press Send
-    }catch(err){ console.error(err); say('I could not turn that into text. Please try again or type it.'); }
-    micState('');
+function listen(){
+  const v = voice, rec = v.rec = new Speech();
+  rec.lang = 'en-NG'; rec.interimResults = true;   // one phrase at a time avoids repeated words on Android
+  let phrase = '';
+  rec.onresult = e => {
+    phrase = terms([...e.results].map(x => x[0].transcript).join(''));
+    $('q').value = [v.text, phrase].filter(Boolean).join(' '); v.heardAt = Date.now(); fit();
   };
-  recorder = rec; rec.start(); micState('recording');
+  rec.onerror = e => {
+    if(e.error === 'no-speech' || e.error === 'aborted') return;
+    stopVoice(e.error === 'not-allowed' ? 'Allow microphone access in your browser, then try again.' : 'Voice typing stopped. Check your network, then tap the microphone.');
+  };
+  rec.onend = () => {   // keep listening through pauses
+    if(voice !== v) return;
+    v.text = $('q').value.trim();
+    if(Date.now() - v.heardAt > 180000) return stopVoice('Stopped after a long silence. Tap the microphone to add more.');
+    setTimeout(() => { if(voice === v) listen(); }, 250);
+  };
+  try{ rec.start(); }catch(e){ stopVoice('Could not start the microphone. Please try again.'); }
+}
+$('mic').onclick = () => {
+  if(voice) return stopVoice();
+  if(!Speech) return say('Voice typing is not supported in this browser. Try Chrome.');
+  voice = {text: $('q').value.trim(), heardAt: Date.now()};
+  $('mic').classList.add('on'); $('mic').innerHTML = '<i class="fa-solid fa-stop" aria-hidden="true"></i>';
+  $('mic').setAttribute('aria-label','Stop recording');
+  $('voice').hidden = false; $('voice').textContent = 'Listening... tap ■ to stop, or just tap Send.';
+  listen();
 };
-$('shut').addEventListener('click', () => { if(recorder){ recorder.cancelled = true; recorder.stop(); } });
+$('ask').addEventListener('submit', () => { stopVoice(); fit(); });
+$('shut').addEventListener('click', () => stopVoice());
+$('q').addEventListener('input', fit);
+// If you type while recording, stop listening so your correction is kept
+$('q').addEventListener('keydown', () => stopVoice());
 
 // ---- Database (Supabase) ----
 // Paste your project URL and publishable (anon) key. NEVER paste the secret or service_role key.
