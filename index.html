@@ -124,6 +124,14 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 .mods{display:grid;gap:.8rem}.mods .plan{margin:0}.grid{display:grid;gap:0 1rem}.grid select,.field select{display:block;width:100%;margin-top:.3rem;padding:.6rem;font:inherit}.chartbox{background:#fff;color:#1c0f36;border-radius:12px;padding:.6rem;margin:.8rem 0}#rout p{white-space:pre-wrap}.wide{min-width:0}
 @media screen and (min-width:800px){.mods{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}main>section.wide{max-width:none!important}}
 @media print{[data-view=report] .field,[data-view=report]>p,[data-view=report]>h1{display:none}}
+.deskmenu a[hidden]{display:none}.printhead{display:none;font-weight:800;font-size:1.6rem;color:#5f35b5}
+.modart{display:block;width:100%;height:92px;border-radius:10px;margin-bottom:.6rem}.mods .plan{display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(28,15,54,.1)}.mods .plan .btn{margin-top:auto;text-align:center}
+table.rt{width:100%;border-collapse:collapse;margin:0}table.rt th,table.rt td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;white-space:nowrap}table.rt th{background:#5f35b5;color:#fff}
+#pretty .scroll,#rout .scroll{margin:.6rem 0}#result{display:none!important}#pretty[hidden]{display:none}
+#rout h1{color:var(--blue);border-bottom:3px solid var(--gold)}
+@media screen and (min-width:800px){.bar details{display:none}.bar .deskmenu{flex-wrap:wrap;justify-content:center;gap:.4rem 1.1rem}}
+@media print{.printhead{display:block}table.rt th{color:#000;background:#eee}table.rt td{white-space:normal}.chartbox{break-inside:avoid}}
+a.btn{text-decoration:none}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -134,7 +142,7 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 <div id="voice" role="status" hidden></div>
 <form id="ask"><label id="clip" hidden for="cfile" aria-label="Attach data" style="font-size:1.4rem;cursor:pointer">📎</label><input type="file" id="cfile" accept=".csv,.xlsx,.xls" hidden><textarea id="q" rows="2" placeholder="Type your question" aria-label="Your question"></textarea><button type="button" id="mic" aria-label="Speak your question"><i class="fa-solid fa-microphone" aria-hidden="true"></i></button><button class="btn" style="margin:0">Send</button></form></div>
 <div id="splash"><div>Mokel<br>Data and Analytics<i></i></div></div>
-<header class="bar"><a class="logo" href="#home"><i>M</i>MOKEL</a><div class="deskmenu"><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a></div><div class="right"><a class="book" href="#sessions">Book a session</a><details><summary aria-label="Menu">☰</summary><div class="menu"><div id="wsmenu" hidden><a href="#dash">Main Dashboard</a><a href="#bi">Business Intelligence</a><a href="#lab">Statistical Laboratory</a><a href="#prep">Data Preparation</a><a href="#predict">Predictive Analytics</a><a href="#report">Report Generator</a></div><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a><a href="#sessions">Book a session</a><a href="#login" id="account">Log in</a></div></details></div></header>
+<header class="bar"><a class="logo" href="#home"><i>M</i>MOKEL</a><div class="deskmenu"><a class="ws" hidden href="#dash">Dashboard</a><a class="ws" hidden href="#bi">Business</a><a class="ws" hidden href="#lab">Statistics</a><a class="ws" hidden href="#prep">Data Prep</a><a class="ws" hidden href="#predict">Forecasts</a><a class="ws" hidden href="#report">Reports</a><a class="ws" hidden href="#" onclick="document.getElementById('out').click();return false">Log out</a><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a></div><div class="right"><a class="book" href="#sessions">Book a session</a><details><summary aria-label="Menu">☰</summary><div class="menu"><div id="wsmenu" hidden><a href="#dash">Main Dashboard</a><a href="#bi">Business Intelligence</a><a href="#lab">Statistical Laboratory</a><a href="#prep">Data Preparation</a><a href="#predict">Predictive Analytics</a><a href="#report">Report Generator</a></div><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a><a href="#sessions">Book a session</a><a href="#login" id="account">Log in</a></div></details></div></header>
 <div data-view="home" style="background:#FFFFFF;color:#1C0F36"><section style="background:linear-gradient(#1C0F36,#35205F);color:#FFFFFF"><div style="padding:48px 24px 0;display:flex;flex-direction:column;gap:20px"><div style="color:#FFB547;font-size:12px;font-weight:800;letter-spacing:.24em">DATA · CLARITY · DECISIONS</div><h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:34px;line-height:1.02;letter-spacing:-.025em">Every number<br>has a <em style="color:#FFB547">story.</em></h1><p style="margin:0;line-height:1.75;color:#D9CEF2">We help students, researchers and organisations read theirs with confidence.</p><a href="#login" style="display:block;text-align:center;padding:17px;border-radius:40px;border:1px solid #FFB547;background:#FFB547;color:#1C0F36;font-weight:800;text-decoration:none">Log in</a><a href="#register" style="display:block;text-align:center;padding:17px;border-radius:40px;border:1px solid #7C68A8;background:transparent;color:#FFFFFF;font-weight:800;text-decoration:none">Register</a></div><svg role="img" aria-label="Bell curves layered like hills under a setting sun" viewBox="0 0 390 330" style="display:block;width:100%"><circle cx="280" cy="112" r="66" fill="#FFB547"/><circle cx="280" cy="112" r="86" fill="none" stroke="#FFB547" stroke-opacity=".35"/><circle cx="280" cy="112" r="108" fill="none" stroke="#FFB547" stroke-opacity=".15" stroke-dasharray="2 8"/><g fill="#FFFFFF"><circle cx="34" cy="70" r="2"/><circle cx="70" cy="112" r="3"/><circle cx="112" cy="58" r="2"/><circle cx="158" cy="92" r="2"/><circle cx="214" cy="40" r="3"/><circle cx="352" cy="142" r="2"/><circle cx="322" cy="36" r="2"/><circle cx="56" cy="170" r="2"/></g><path d="M0 270C40 270 75 120 130 120S220 270 390 270V330H0Z" fill="#7A4BD0"/><path d="M0 292C182 292 217 164 272 164S362 292 390 292V330H0Z" fill="#FF7A66"/><path d="M0 312C80 312 115 202 170 202S260 312 390 312V330H0Z" fill="#3B2170"/><path d="M0 312C80 312 115 202 170 202S260 312 390 312" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><path d="M170 202V330" stroke="#FFFFFF" stroke-dasharray="3 6"/><text x="180" y="228" fill="#FFFFFF" font-size="16" font-style="italic">μ</text><path d="M0 330C160 330 195 282 250 282S340 330 390 330V330H0Z" fill="#F6F1FF"/></svg></section><section id="services" style="padding:40px 22px;background:#F6F1FF"><h2 style="margin:0 0 20px;font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.2;color:#1C0F36">What we do</h2><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Analyse your data</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">The right test, clearly explained.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Use Mokel Insight</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Upload, run and download results.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Learn statistics</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Practical, hands-on training.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Get expert advice</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Support for surveys and research.</span></div></li></ul></section><section id="how" style="padding:60px 22px;background:#1C0F36;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#B99CF5;text-align:center">HOW IT WORKS</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#FFFFFF">From question to answer</h2><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">01</div><h3 style="margin:10px 0 6px">Tell us your question</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">What do you want to find out?</p></div><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">02</div><h3 style="margin:10px 0 6px">Share your data</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">We check every variable first.</p></div><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">03</div><h3 style="margin:10px 0 6px">Get clear results</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">Tables, charts and plain explanations.</p></div><svg aria-hidden="true" viewBox="0 0 390 90" style="display:block;width:100%"><path d="M0 80C90 80 120 8 195 8S300 80 390 80" fill="none" stroke="#8B63D6" stroke-width="2"/><path d="M0 88C110 88 140 34 215 34S310 70 390 62" fill="none" stroke="#8B63D6" stroke-width="2" stroke-dasharray="3 7"/><g fill="#8B63D6"><circle cx="70" cy="56" r="5"/><circle cx="130" cy="30" r="3"/><circle cx="195" cy="8" r="7"/><circle cx="268" cy="44" r="4"/><circle cx="330" cy="72" r="5"/></g></svg></section><section id="plans" style="padding:60px 22px;background:#FFFFFF;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#7443C9;text-align:center">FLEXIBLE PACKAGES</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#231542">Choose the support you need</h2><div style="border:1px solid #E7E2F4;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Normal</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Essential analysis</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Data checks</li><li>Descriptive statistics</li><li>Summary report</li></ul></div><div style="border:2px solid #7443C9;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Medium</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Deeper answers</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Everything in Normal</li><li>Hypothesis tests and charts</li><li>One review session</li></ul></div><div style="border:1px solid #E7E2F4;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Premium</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Full research support</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Everything in Medium</li><li>Advanced modelling</li><li>Guidance on presenting findings</li></ul></div></section><section id="about" style="padding:60px 22px;background:#FFFFFF;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#7443C9;text-align:center">ABOUT MOKEL</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#231542">Clear analysis, honest answers</h2><p style="margin:0;text-align:center;line-height:1.75;color:#655F7A">We turn research and organisational data into clear, dependable answers.</p><div style="background:linear-gradient(135deg,#5F35B5,#38206F);border-radius:30px;padding:34px 26px;color:#FFFFFF;display:flex;flex-direction:column;gap:16px;margin-top:24px"><h2 style="margin:0;font-size:22px;line-height:1.15">Bring your data. Leave with understanding.</h2><a href="#sessions" style="display:block;text-align:center;padding:16px;border-radius:14px;border:1px solid #FFFFFF;background:#FFFFFF;color:#5F35B5;font-weight:800;text-decoration:none">Book a session</a></div></section><p style="text-align:center;padding:0 1rem"><a href="#privacy">Privacy notice</a> · <a href="#feedback">Send feedback</a> · <a href="#director-login">Director</a></p><footer id="contact" style="background:#1D1430;color:#CFC6E6;padding:36px 22px;line-height:2;font-size:14px"><strong style="color:#FFFFFF">MOKEL INSIGHT</strong><br>Email: Mokelinsight@gmail.com<br>WhatsApp: 09012052217<br>Address: Nigeria<div style="border-top:1px solid #4A3D6B;margin-top:16px;padding-top:12px">© 2026 Mokel Insight. All rights reserved.</div></footer></div>
 <main>
 <section data-view="register" hidden><h1>Create your account</h1><p>Start on the Free plan.</p>
@@ -153,8 +161,8 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 <section data-view="reset-password" hidden><h1>Create a new password</h1><p>Choose a new password for your Mokel Insight account.</p>
 <form id="resetForm"><label class="field">New password<input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></label><label class="field">Confirm new password<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn">Update password</button><p id="resetMsg" role="alert"></p></form></section>
 <section data-view="dash" hidden>
-<div class="welcome"><h1 id="hello"></h1><p>Your research workspace is ready.</p><a class="btn" href="#lab">Start an analysis</a></div>
-<p id="welcome2"></p><div class="mods"><div class="plan"><strong>Business Intelligence Centre</strong><p>Monitor performance and key measures.</p><a class="btn" href="#bi">Open Business Intelligence</a></div><div class="plan"><strong>Statistical Laboratory</strong><p>Hypothesis tests, regression and advanced procedures.</p><a class="btn" href="#lab">Open Statistical Laboratory</a></div><div class="plan"><strong>Data Preparation Studio</strong><p>Clean, organise and transform datasets.</p><a class="btn" href="#prep">Open Data Preparation</a></div><div class="plan"><strong>Predictive Analytics Centre</strong><p>Explore trends and forecast.</p><a class="btn" href="#predict">Open Predictive Analytics</a></div><div class="plan"><strong>AI Report Generator</strong><p>Turn results into reports.</p><a class="btn" href="#report">Generate Reports</a></div><div class="plan"><strong>Mokel AI Assistant</strong><p>Ask about your data or the platform.</p><button type="button" class="btn" id="aibtn">Open Assistant</button></div></div><h2>Recent activity</h2><div id="recent"></div><h2>Account overview</h2><p>Plan: <strong id="myplan">Free</strong> · Status: signed in</p>
+<div class="welcome"><h1 id="hello"></h1></div>
+<p id="welcome2"></p><div class="mods"><div class="plan"><svg class="modart" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="80" fill="#5f35b5"/><circle cx="172" cy="18" r="34" fill="#ffb547" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 66V44M52 66V30M74 66V50M96 66V18M22 66h90"/><path d="M122 56l18-16 14 9 24-25"/></g></svg><strong>Business Intelligence Centre</strong><p>Monitor performance and key measures.</p><a class="btn" href="#bi">Open Business Intelligence</a></div><div class="plan"><svg class="modart" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="80" fill="#1c0f36"/><circle cx="172" cy="18" r="34" fill="#7a4bd0" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 66C60 66 70 14 100 14s40 52 80 52M100 14v52M20 70h160"/></g></svg><strong>Statistical Laboratory</strong><p>Hypothesis tests, regression and advanced procedures.</p><a class="btn" href="#lab">Open Statistical Laboratory</a></div><div class="plan"><svg class="modart" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="80" fill="#0f7a66"/><circle cx="172" cy="18" r="34" fill="#8fdcc4" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 16h70v50H40zM40 32h70M40 49h70M75 16v50"/><path d="M128 44l12 12 26-28"/></g></svg><strong>Data Preparation Studio</strong><p>Clean, organise and transform datasets.</p><a class="btn" href="#prep">Open Data Preparation</a></div><div class="plan"><svg class="modart" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="80" fill="#1f5f99"/><circle cx="172" cy="18" r="34" fill="#8ec5ff" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 62l24-14 20 6 30-22"/><path d="M96 32l30-6 40-14" stroke-dasharray="6 8"/></g></svg><strong>Predictive Analytics Centre</strong><p>Explore trends and forecast.</p><a class="btn" href="#predict">Open Predictive Analytics</a></div><div class="plan"><svg class="modart" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="80" fill="#c4503d"/><circle cx="172" cy="18" r="34" fill="#ffd0a8" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M70 10h42l18 18v42H70zM112 10v18h18M82 40h36M82 52h36M82 62h22"/></g></svg><strong>AI Report Generator</strong><p>Turn results into reports.</p><a class="btn" href="#report">Generate Reports</a></div><div class="plan"><svg class="modart" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="80" fill="#8a3d86"/><circle cx="172" cy="18" r="34" fill="#ff9ad2" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="26" width="60" height="40" rx="14"/><path d="M100 26V12M86 44h.1M114 44h.1M90 55h20"/></g></svg><strong>Mokel AI Assistant</strong><p>Ask about your data or the platform.</p><button type="button" class="btn" id="aibtn">Open Assistant</button></div></div><h2>Recent activity</h2><div id="recent"></div><h2>Account overview</h2><p>Plan: <strong id="myplan">Free</strong> · Status: signed in</p>
 <div id="stat" class="tiles" style="margin-top:.7rem"><div><span id="count">0</span>Analyses run</div><div><span>Free</span>Your plan</div></div>
 <h2>Quick actions</h2><div class="tiles"><a href="#lab"><span aria-hidden="true">📊</span>New analysis</a><button id="try"><span aria-hidden="true">🧪</span>Practise with sample data</button><a href="#sessions"><span aria-hidden="true">📅</span>Book a session</a><button onclick="document.getElementById('guide').scrollIntoView()"><span aria-hidden="true">🧭</span>Which test do I need?</button></div>
 <h2>Recent analyses</h2><div id="history"></div>
@@ -178,7 +186,7 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 <section data-view="director" hidden><h1>Director dashboard</h1><p id="dmsg"></p><div id="dstats" class="tiles"></div>
 <p><button class="btn" id="drefresh">Refresh</button><button class="btn alt" type="button" onclick="document.getElementById('out').click()">Log out</button></p><p id="dnote" role="status"></p>
 <details class="plan"><summary>Users and plans</summary><div id="dusers"></div></details>
-<details class="plan"><summary>Email all users</summary><form id="dmail"><label class="field">Subject<input id="msubject" type="text" required></label><label class="field">Message (use {name} for each person’s name)<textarea id="mbody" rows="6" required></textarea></label><button class="btn" id="dsend">Send email</button></form></details>
+<details class="plan"><summary>Email all users</summary><form id="dmail"><label class="field">Subject<input id="msubject" type="text" required></label><label class="field">Message (use {name} for each person’s name)<textarea id="mbody" rows="6" required></textarea></label><button class="btn" id="dsend">Send email</button><button type="button" class="btn alt" id="dmailapp">Open in my email app</button></form></details>
 <details class="plan"><summary>Contact and footer details</summary><form id="dsave"><label class="field">WhatsApp number<input id="s_whatsapp" type="text" required></label><label class="field">Email<input id="s_email" type="email" required></label><label class="field">Phone<input id="s_phone" type="text" required></label><label class="field">Address<input id="s_address" type="text" required></label><button class="btn">Save</button></form></details>
 <details class="plan"><summary>Feedback</summary><div id="dfeedback"></div></details>
 <details class="plan"><summary>Bookings</summary><div id="dbookings"></div></details></section>
@@ -194,7 +202,7 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 <button class="btn">Prepare request</button><p id="bmsg" role="status"></p></form>
 </section>
 <section data-view="lab" hidden>
-<h1>Your analysis</h1><p>Upload a CSV file. Your data stays on this device.</p>
+<p class="printhead">Mokel Insight</p><h1>Your analysis</h1><p>Upload a CSV file. Your data stays on this device.</p>
 <input type="file" id="file" accept=".csv,.xlsx,.xls,text/csv">
 <label class="btn" for="file">Upload CSV or Excel</label>
 <button class="btn alt" id="sample">Try sample data</button>
@@ -1147,6 +1155,12 @@ if(SUPABASE_URL && SUPABASE_KEY){
     if(r.error || !r.data?.length){ $('dnote').textContent = 'Not saved.'; return; }
     applySettings(c); $('dnote').textContent = 'Contact details saved.';
   };
+  $('dmailapp').onclick = async () => {
+    const r = await (await ready).rpc('director_users');
+    const list = (r.data || []).filter(u => u.confirmed).map(u => u.email);
+    if(!list.length){ $('dnote').textContent = 'No confirmed users found.'; return; }
+    location.href = `mailto:?bcc=${list.join(',')}&subject=${encodeURIComponent($('msubject').value)}&body=${encodeURIComponent($('mbody').value.replaceAll('{name}','there'))}`;
+  };
   $('dmail').onsubmit = async e => {
     e.preventDefault();
     if(!confirm('Send this email to all confirmed users?')) return;
@@ -1157,9 +1171,9 @@ if(SUPABASE_URL && SUPABASE_KEY){
         headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY, Authorization:'Bearer ' + data.session.access_token},
         body:JSON.stringify({subject:$('msubject').value, message:$('mbody').value})});
       const d = await r.json();
-      if(d.sent === undefined) throw new Error(d.error);
-      $('dnote').textContent = `Sent to ${d.sent} of ${d.total} users.`;
-    }catch(err){ console.error(err); $('dnote').textContent = 'Email not sent. Check the mokel-email function.'; }
+      if(d.sent === undefined) throw new Error(d.error || d.message || 'status ' + r.status);
+      $('dnote').textContent = `Sent to ${d.sent} of ${d.total} users.` + (d.detail ? ' Problem: ' + d.detail : '');
+    }catch(err){ console.error(err); $('dnote').textContent = 'Email not sent: ' + err.message; }
     $('dsend').disabled = false;
   };
   // ---- New Google accounts create a password first ----
@@ -1239,7 +1253,7 @@ function bars(box, title, data, dashedFrom = data.length){
   const add = (tag, at, text) => { const e = document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k, at[k]); if(text) e.textContent = text; svg.appendChild(e); return e; };
   show.forEach(([k,v],n) => {
     const pred = n + skip >= dashedFrom;
-    add('rect', {x:n*w+2, y:Math.min(y(v),y(0)), width:Math.max(2,w-4), height:Math.abs(y(v)-y(0)), fill:pred ? '#ffe0a8' : '#5f35b5', stroke:pred ? '#b97800' : 'none', 'stroke-dasharray':'3 2'})
+    add('rect', {x:n*w+2, y:Math.min(y(v),y(0)), width:Math.max(2,w-4), height:Math.abs(y(v)-y(0)), fill:pred ? '#ffe0a8' : ['#5f35b5','#ff7a66','#ffb547','#2fa98c','#3b82c4','#c0519f'][n%6], stroke:pred ? '#b97800' : 'none', 'stroke-dasharray':'3 2'})
       .appendChild(document.createElementNS(NS,'title')).textContent = `${k}: ${money(v)}${pred ? ' (predicted)' : ''}`;
     add('text', {x:n*w+w/2, y:163, 'font-size':7, fill:'#655f7a', transform:`rotate(35 ${n*w+w/2} 163)`}, String(k).slice(0,9));
   });
@@ -1341,7 +1355,7 @@ function reportText(){
   past.slice(-5).forEach((t,i) => parts.push([`Statistical finding ${i+1}`, t]));
   return parts;
 }
-function draw(extra){
+var draw; function drawOld(extra){
   const box = $('rout'); box.textContent = '';
   const parts = reportText();
   if(!parts.length) return box.textContent = 'Run an analysis, business summary or forecast first.';
@@ -1381,13 +1395,142 @@ function home(){
 }
 addEventListener('hashchange', () => { if(user && location.hash === '#dash') home(); });
 const baseEnter = enter;
-enter = name => { baseEnter(name); $('wsmenu').hidden = false; home(); };
+enter = name => { baseEnter(name); $('wsmenu').hidden = false; document.querySelectorAll('.deskmenu a').forEach(a => a.hidden = !a.classList.contains('ws')); home(); };
 $('aibtn').onclick = e => { e.stopPropagation(); $('chat').hidden = true; $('open').click(); };
 document.querySelectorAll('.up').forEach(inp => inp.onchange = () => pickFile(inp, f => log('Opened dataset ' + f.name, 'prep'), m => alert(m)));
 $('bsample').onclick = () => {
   const out = ['date,branch,product,revenue,expenditure'];
   for(let i = 0; i < 24; i++) ['Jos','Abuja'].forEach((b,j) => out.push(`${2025+Math.floor(i/12)}-${String(i%12+1).padStart(2,'0')}-15,${b},${i%2 ? 'Books' : 'Training'},${200000+i*7000+j*30000+(i%5)*9000},${150000+i*4000+(i%3)*8000}`));
   load(out.join('\n'));
+  $('bexp').value = headers.indexOf('expenditure'); $('bgroup').value = headers.indexOf('branch'); $('brun').click();
+};
+
+// ================= Organised reports: tables, charts and a real Word file =================
+// Turns result text into headings, paragraphs and tables
+function pretty(box, text){
+  let group = [], kind = '';
+  const flush = () => {
+    if(!group.length) return;
+    if(kind === 'p' || (kind === 'kv' && group.length < 2)) group.forEach(r => box.appendChild(node('p', kind === 'kv' ? r.join(': ') : r)));
+    else {
+      const t = node('table', undefined, 'rt'), wide = Math.max(...group.map(r => r.length));
+      if(kind === 'kv') addRow(t, ['Measure','Value'], 'th');
+      group.forEach((r,n) => addRow(t, [...r, ...Array(wide - r.length).fill('')], kind === 'tab' && n === 0 ? 'th' : 'td'));
+      const w = node('div', undefined, 'scroll'); w.appendChild(t); box.appendChild(w);
+    }
+    group = [];
+  };
+  String(text).split('\n').forEach(line => {
+    if(!line.trim()) return flush();
+    const m = /^([^:=]{1,60}?)\s*[:=]\s*(.+)$/.exec(line);
+    const k = line.includes('\t') ? 'tab' : m ? 'kv' : 'p';
+    if(k !== kind) flush();
+    kind = k; group.push(k === 'tab' ? line.split('\t') : k === 'kv' ? [m[1], m[2]] : line);
+  });
+  flush();
+}
+const nice = node('div'); nice.id = 'pretty'; $('result').after(nice);
+function labChart(){
+  const k = $('goal').value;
+  if(!ADV[k]) return;
+  const pick = r => [...document.querySelectorAll(`#adv [data-role=${r}] input:checked`)].map(c => +c.value);
+  const y = pick('y'), x = pick('x');
+  if(!y.length) return;
+  const i = y[0], vals = present(i).map(num).filter(v => !isNaN(v));
+  if(!vals.length) return;
+  if(k === 'series') return bars($('chart'), headers[i] + ' (latest values)', vals.map((v,n) => [n+1, v]));
+  if(x.length && types[x[0]] === 'Categorical'){
+    const g = {}; rows.forEach(r => { const v = num(r[i]); if(!isNaN(v)) (g[r[x[0]]] ||= []).push(v); });
+    return bars($('chart'), `Mean ${headers[i]} by ${headers[x[0]]}`, Object.entries(g).map(([n,v]) => [n, v.reduce((a,b) => a+b,0)/v.length]));
+  }
+  const lo = Math.min(...vals), w = (Math.max(...vals)-lo)/8 || 1, n = Array(8).fill(0);
+  vals.forEach(v => n[Math.min(7, Math.floor((v-lo)/w))]++);
+  bars($('chart'), 'Distribution of ' + headers[i], n.map((c,j) => [(lo+j*w).toFixed(1), c]));
+}
+new MutationObserver(() => {
+  nice.textContent = '';
+  const t = $('result').textContent;
+  nice.hidden = $('result').hidden;
+  if(t.startsWith('Working')) return nice.appendChild(node('p', t));
+  pretty(nice, t);
+  if($('result').childNodes.length) labChart();
+}).observe($('result'), {childList:true, attributes:true});
+
+// Report preview
+draw = extra => {
+  const box = $('rout'); box.textContent = '';
+  const parts = reportText();
+  if(!parts.length) return box.textContent = 'Run an analysis, business summary or forecast first.';
+  box.append(node('h1', 'Mokel Insight'), node('h2', $('rtitle').value || $('rtype').value), node('p', `${$('rtype').value} · ${new Date().toLocaleDateString('en-GB')}`));
+  box.append(node('h3', 'Executive summary'));
+  if(extra) pretty(box, extra.replace(/[*#]/g,''));
+  else box.append(node('p', `This report presents ${parts.length} section(s) of results from your Mokel Insight session.`));
+  const charts = {'Business performance':'#bout svg', Forecast:'#fout svg'};
+  parts.forEach(([h,t], n) => {
+    box.append(node('h3', h)); pretty(box, t);
+    const find = charts[h] || (n === parts.length-1 && h.startsWith('Statistical') ? '#chart svg' : null);
+    if(find) document.querySelectorAll(find).forEach(s => { const d = node('div', undefined, 'chartbox'), title = s.getAttribute('aria-label'); if(title) d.appendChild(node('p', title)); d.appendChild(s.cloneNode(true)); box.appendChild(d); });
+  });
+  if(rows.length){ const t = node('table', undefined, 'rt'), cols = Math.min(6, headers.length); addRow(t, headers.slice(0,cols), 'th'); rows.slice(0,10).forEach(r => addRow(t, r.slice(0,cols), 'td')); const w = node('div', undefined, 'scroll'); w.appendChild(t); box.append(node('h3', `First 10 records (first ${cols} columns)`), w); }
+};
+$('rai').onclick = async () => {
+  const facts = reportText().filter(p => p[0] !== 'Dataset').map(p => p.join(': ')).join('\n').replace(/\t/g,' ').slice(0,1600);
+  if(!facts) return draw();
+  $('rai').disabled = true; $('rai').textContent = 'Writing...';
+  try{
+    const r = await fetch(SUPABASE_URL + '/functions/v1/mokel-bot', {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY},
+      body:JSON.stringify({question:`Write an executive summary, interpretation and recommendations for a ${$('rtype').value}. Use only these results:\n${facts}`})});
+    const d = await r.json(); if(!d.answer) throw new Error(d.error || d.message || 'status ' + r.status);
+    draw(d.answer); log('Generated a report with AI summary', 'report');
+  }catch(e){ draw(); $('rout').querySelector('h3')?.after(node('p', `The AI summary could not be written (${e.message}). The results and charts are below.`)); }
+  $('rai').disabled = false; $('rai').textContent = 'Add AI summary';
+};
+
+// Word (.docx) with real tables and chart pictures
+function png(svg){
+  return new Promise((ok, fail) => {
+    const c = svg.cloneNode(true); c.setAttribute('width', 960); c.setAttribute('height', Math.round(960 * svg.viewBox.baseVal.height / svg.viewBox.baseVal.width));
+    const img = new Image();
+    img.onload = () => { const cv = node('canvas'); cv.width = img.width; cv.height = img.height; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(img,0,0); ok({data:cv.toDataURL('image/png').split(',')[1], ratio:img.height/img.width}); };
+    img.onerror = fail; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+  });
+}
+async function saveWord(items, name){
+  if(!window.JSZip) await loadScript('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js');
+  const esc = t => String(t).replace(/[\u0000-\u0008\u000b-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const p = (t, size = 22, bold = false, color = '1C0F36') => String(t).split('\n').map(l => `<w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:rPr>${bold ? '<w:b/>' : ''}<w:color w:val="${color}"/><w:sz w:val="${size}"/></w:rPr><w:t xml:space="preserve">${esc(l)}</w:t></w:r></w:p>`).join('');
+  let body = '', rels = '', pics = 0; const zip = new JSZip();
+  for(const e of items){
+    if(e.tagName === 'TABLE'){
+      const n = e.rows[0].cells.length, width = Math.floor(9000/n);
+      body += `<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s => `<w:${s} w:val="single" w:sz="4" w:color="9C86D1"/>`).join('')}</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${`<w:gridCol w:w="${width}"/>`.repeat(n)}</w:tblGrid>`
+        + [...e.rows].map(r => '<w:tr>' + [...r.cells].map(c => { const h = c.tagName === 'TH'; return `<w:tc><w:tcPr><w:tcW w:w="${width}" w:type="dxa"/>${h ? '<w:shd w:val="clear" w:fill="EDE7FB"/>' : ''}</w:tcPr>${p(c.textContent, 18, h)}</w:tc>`; }).join('') + '</w:tr>').join('') + '</w:tbl>' + p('');
+    } else if(e.tagName === 'svg'){
+      try{
+        const img = await png(e), id = ++pics, cx = 5400000, cy = Math.round(cx*img.ratio);
+        zip.file(`word/media/c${id}.png`, img.data, {base64:true});
+        rels += `<Relationship Id="rId${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/c${id}.png"/>`;
+        body += `<w:p><w:r><w:drawing><wp:inline><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Chart ${id}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="c${id}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+      }catch(err){ console.error(err); }
+    } else body += e.tagName === 'H1' ? p(e.textContent, 40, true, '5F35B5') : e.tagName === 'H2' ? p(e.textContent, 30, true) : e.tagName === 'H3' ? p(e.textContent, 26, true, '5F35B5') : p(e.textContent);
+  }
+  zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  zip.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  zip.file('word/_rels/document.xml.rels', `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>`);
+  zip.file('word/document.xml', `<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1200" w:bottom="1200" w:left="1200" w:right="1200"/></w:sectPr></w:body></w:document>`);
+  const a = node('a'); a.href = URL.createObjectURL(await zip.generateAsync({type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+  a.download = name; a.click();
+}
+const pieces = box => [...box.querySelectorAll('h1,h2,h3,p,table,svg')].filter(e => !e.closest('table') || e.tagName === 'TABLE').filter(e => !(e.tagName === 'P' && e.closest('.chartbox') === null && !e.textContent));
+const wordFail = err => { console.error(err); alert('The Word file could not be made. Check your connection, or use Print or save PDF.'); };
+$('rword').onclick = () => $('rout').querySelector('h1') ? saveWord(pieces($('rout')), 'mokel-insight-report.docx').catch(wordFail) : alert('Generate the report first.');
+$('save').onclick = () => {
+  if($('result').hidden || $('run').disabled || !ran){ alert('Run an analysis first, then download it.'); return; }
+  const box = node('div'); box.append(node('h1','Mokel Insight'), node('h2', $('goal').selectedOptions[0].text));
+  pretty(box, $('result').textContent);
+  $('chart').querySelectorAll('svg').forEach(s => box.appendChild(s.cloneNode(true)));
+  box.append(node('h3','Defence sheet')); $('defence').textContent.split('\n').forEach(l => box.appendChild(node('p', l)));
+  saveWord(pieces(box), 'mokel-insight-analysis.docx').catch(wordFail);
 };
 
 </script>
@@ -1508,7 +1651,7 @@ def advanced(text):
         if not ok: raise ValueError(msg)
     def nums(v): need(all(c in numeric for c in v), "The selected measurements must be numeric.")
     def C(v): return [f"C({c})" for c in v]
-    def table(t): return t.round(4).fillna("").to_string()
+    def table(t): return t.round(4).fillna("").to_csv(sep='\t')
     try:
         need(Y, "Choose the outcome or variables."); n = len(df); need(n > 3, "Not enough complete rows.")
         head = f"n = {n} complete rows\n\n"; y = Y[0]
@@ -1595,7 +1738,7 @@ def advanced(text):
             from statsmodels.multivariate.manova import MANOVA
             need(len(Y) >= 2 and X, "Choose 2 or more outcomes and a factor.")
             r = MANOVA.from_formula(f"{' + '.join(Y)} ~ {' + '.join(C(X))}", df).mv_test()
-            out = "MANOVA\n" + "\n\n".join(f"{k}\n{v['stat'].to_string()}" for k, v in r.results.items() if k != "Intercept")
+            out = "MANOVA\n" + "\n\n".join(f"{k}\n{v['stat'].to_csv(sep='\t')}" for k, v in r.results.items() if k != "Intercept")
         elif m in ("pca", "factor", "cluster"):
             need(len(Y) >= (3 if m == "factor" else 2), "Choose more variables.")
             need((df[Y].std() > 0).all(), "Every variable must vary.")
@@ -1607,7 +1750,7 @@ def advanced(text):
                 fits = {k: KMeans(k, n_init=20, random_state=1).fit(Z) for k in range(2, 6)}
                 sc = {k: silhouette_score(Z, v.labels_) for k, v in fits.items()}; k = max(sc, key=sc.get)
                 g = df[Y].groupby(fits[k].labels_ + 1)
-                out = f"K-means cluster analysis (standardised)\nClusters chosen: {k}, silhouette = {sc[k]:.3f}\n\nSizes\n{g.size().to_string()}\n\nCluster means\n{g.mean().round(3).to_string()}"
+                out = f"K-means cluster analysis (standardised)\nClusters chosen: {k}, silhouette = {sc[k]:.3f}\n\nSizes\n{g.size().to_csv(sep='\t')}\n\nCluster means\n{g.mean().round(3).to_csv(sep='\t')}"
             else:
                 val, vec = np.linalg.eigh(np.corrcoef(Z.T)); val, vec = val[::-1], vec[:, ::-1]
                 if m == "pca":
