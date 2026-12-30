@@ -130,7 +130,7 @@ table.rt{width:100%;border-collapse:collapse;margin:0}table.rt th,table.rt td{bo
 #pretty .scroll,#rout .scroll{margin:.6rem 0}#result{display:none!important}#pretty[hidden]{display:none}
 #rout h1{color:var(--blue);border-bottom:3px solid var(--gold)}
 @media screen and (min-width:800px){.bar details{display:none}.bar .deskmenu{flex-wrap:wrap;justify-content:center;gap:.4rem 1.1rem}}
-@media print{.printhead{display:block}table.rt th{color:#000;background:#eee}table.rt td{white-space:normal}.chartbox{break-inside:avoid}}
+@media print{#runs,#saved,#rnote,[data-view=report] h2:not(#rout h2),.check{display:none}#rsave{display:none}.printhead{display:block}table.rt th{color:#000;background:#eee}table.rt td{white-space:normal}.chartbox{break-inside:avoid}}
 a.btn{text-decoration:none}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -190,10 +190,10 @@ a.btn{text-decoration:none}
 <details class="plan"><summary>Contact and footer details</summary><form id="dsave"><label class="field">WhatsApp number<input id="s_whatsapp" type="text" required></label><label class="field">Email<input id="s_email" type="email" required></label><label class="field">Phone<input id="s_phone" type="text" required></label><label class="field">Address<input id="s_address" type="text" required></label><button class="btn">Save</button></form></details>
 <details class="plan"><summary>Feedback</summary><div id="dfeedback"></div></details>
 <details class="plan"><summary>Bookings</summary><div id="dbookings"></div></details></section>
-<section data-view="bi" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>Business Intelligence Centre</h1><p>Revenue, costs, profit and performance from your own records.</p><label class="btn alt">Upload CSV or Excel<input class="up" type="file" accept=".csv,.xlsx,.xls" hidden></label><p class="dsinfo">No dataset loaded yet.</p><button type="button" class="btn alt" id="bsample">Try sample business data</button><div class="grid"><label class="field">Date<select id="bdate"></select></label><label class="field">Revenue or sales<select id="brev"></select></label><label class="field">Expenditure<select id="bexp"></select></label><label class="field">Product, branch or department<select id="bgroup"></select></label><label class="field">Summarise by<select id="bper"><option value="month">month</option><option value="quarter">quarter</option><option value="year">year</option></select></label><label class="field">Revenue target (optional)<input id="btarget" inputmode="numeric"></label></div><button type="button" class="btn" id="brun">Analyse business</button><div id="bout"></div></section>
+<section data-view="bi" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>Business Intelligence Centre</h1><p>Revenue, costs, profit and performance from your own records.</p><label class="btn alt">Upload CSV or Excel<input class="up" type="file" accept=".csv,.xlsx,.xls" hidden></label><p class="dsinfo">No dataset loaded yet.</p><button type="button" class="btn alt" id="bsample">Try sample business data</button><div class="check"></div><div class="grid"><label class="field">Date<select id="bdate"></select></label><label class="field">Revenue or sales<select id="brev"></select></label><label class="field">Expenditure<select id="bexp"></select></label><label class="field">Product, branch or department<select id="bgroup"></select></label><label class="field">Summarise by<select id="bper"><option value="month">month</option><option value="quarter">quarter</option><option value="year">year</option></select></label><label class="field">Revenue target (optional)<input id="btarget" inputmode="numeric"></label></div><button type="button" class="btn" id="brun">Analyse business</button><div id="bout"></div></section>
 <section data-view="prep" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>Data Preparation Studio</h1><p>Clean once, then use the same data in every module.</p><label class="btn alt">Upload CSV or Excel<input class="up" type="file" accept=".csv,.xlsx,.xls" hidden></label><p class="dsinfo">No dataset loaded yet.</p><div><button type="button" class="btn alt" id="pclean">Standardise text</button><button type="button" class="btn alt" id="pdup">Remove duplicates</button><button type="button" class="btn alt" id="pfill">Fill missing</button><button type="button" class="btn alt" id="pdrop">Drop missing rows</button></div><div class="grid"><label class="field">Transform column<select id="tcol"></select></label><label class="field">Transformation<select id="thow"><option value="log">Natural log</option><option value="z">Standardise (z-score)</option></select></label></div><button type="button" class="btn alt" id="ptran">Add transformed column</button><button type="button" class="btn" id="pdown">Download cleaned CSV</button><p id="pnote" role="status"></p><p id="pissues" style="white-space:pre-line"></p><div class="scroll"><table id="pview"></table></div><p>Check variable types in the <a href="#lab">Statistical Laboratory</a>.</p></section>
-<section data-view="predict" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>Predictive Analytics Centre</h1><p>Monthly forecasting with a simple accuracy test.</p><label class="btn alt">Upload CSV or Excel<input class="up" type="file" accept=".csv,.xlsx,.xls" hidden></label><p class="dsinfo">No dataset loaded yet.</p><div class="grid"><label class="field">Date<select id="fdate"></select></label><label class="field">Value to forecast<select id="fval"></select></label><label class="field">Months ahead (1 to 12)<input id="fh" type="number" min="1" max="12" value="3"></label><label class="field">What-if change (%)<input id="fadj" type="number" value="0"></label></div><button type="button" class="btn" id="frun">Forecast</button><div id="fout"></div></section>
-<section data-view="report" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>AI Report Generator</h1><p>Build a report from the results you produced in this session.</p><label class="field">Title<input id="rtitle" value="Mokel Insight Report"></label><label class="field">Type<select id="rtype"><option>Business performance report</option><option>Statistical report</option><option>Research report</option><option>Executive summary</option></select></label><button type="button" class="btn" id="rmake">Generate report</button><button type="button" class="btn alt" id="rai">Add AI summary</button><button type="button" class="btn alt" id="rword">Download Word</button><button type="button" class="btn alt" onclick="print()">Print or save PDF</button><div id="rout"></div></section>
+<section data-view="predict" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>Predictive Analytics Centre</h1><p>Monthly forecasting with a simple accuracy test.</p><label class="btn alt">Upload CSV or Excel<input class="up" type="file" accept=".csv,.xlsx,.xls" hidden></label><p class="dsinfo">No dataset loaded yet.</p><button type="button" class="btn alt" id="fsample">Try sample sales data</button><div class="check"></div><div class="grid"><label class="field">Date<select id="fdate"></select></label><label class="field">Value to forecast<select id="fval"></select></label><label class="field">Months ahead (1 to 12)<input id="fh" type="number" min="1" max="12" value="3"></label><label class="field">What-if change (%)<input id="fadj" type="number" value="0"></label></div><button type="button" class="btn" id="frun">Forecast</button><div id="fout"></div></section>
+<section data-view="report" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>AI Report Generator</h1><p>Build a report from the results you produced in this session.</p><h2>Your analyses</h2><p>Tick the ones to include in the report.</p><div id="runs"></div><label class="field">Title<input id="rtitle" value="Mokel Insight Report"></label><label class="field">Type<select id="rtype"><option>Business performance report</option><option>Statistical report</option><option>Research report</option><option>Executive summary</option></select></label><button type="button" class="btn" id="rmake">Generate report</button><button type="button" class="btn alt" id="rai">Add AI summary</button><button type="button" class="btn alt" id="rword">Download Word</button><button type="button" class="btn alt" onclick="print()">Print or save PDF</button><button type="button" class="btn" id="rsave">Save report</button><p id="rnote" role="status"></p><div id="rout"></div><h2>Saved reports</h2><div id="saved"></div></section>
 <section data-view="sessions" hidden>
 <h1>Book a session</h1><p>Tell us what you need help with. Your email app will open so you can send the request.</p>
 <form id="book"><label class="field">Your name<input id="bname" required></label>
@@ -899,6 +899,7 @@ if(SUPABASE_URL && SUPABASE_KEY){
     s.onload = () => ok(window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY));
     s.onerror = fail; document.head.appendChild(s);
   });
+  window.mokelDb = ready;
   let uid = null, saved = 0;
   const show = showHistory;
   showHistory = () => {
@@ -1065,7 +1066,7 @@ if(SUPABASE_URL && SUPABASE_KEY){
     const m = $('fb').value.trim();
     if(m && await send('feedback', {message:m}, $('fbmsg'), 'Thank you for your feedback.')) $('fb').value = '';
   };
-  document.querySelector('[data-view=privacy] p').textContent = 'Data files are analysed in your browser and not uploaded. Your name, email, analysis results (which can include variable and category names), bookings and feedback are stored in our online database.';
+  document.querySelector('[data-view=privacy] p').textContent = 'Data files are analysed in your browser and not uploaded. Your name, email, analysis results (which can include variable and category names), bookings, feedback and any reports you save are stored in our online database.';
   document.querySelector('[data-view=privacy] p + p').textContent = 'Passwords are handled by our database provider, Supabase. Voice recordings and questions for the assistant, with a summary of any data you attach (column names, categories and totals), may be sent to Google’s AI service, so do not share private information. Fonts and libraries come from third-party services, which can see your IP address. Contact us to have your account and records deleted.';
 
   // ---- Director area ----
@@ -1532,6 +1533,128 @@ $('save').onclick = () => {
   box.append(node('h3','Defence sheet')); $('defence').textContent.split('\n').forEach(l => box.appendChild(node('p', l)));
   saveWord(pieces(box), 'mokel-insight-analysis.docx').catch(wordFail);
 };
+
+// ================= Data checks, named analyses and saved reports =================
+function showChecks(){
+  document.querySelectorAll('.check').forEach(box => {
+    box.textContent = '';
+    if(!rows.length) return;
+    const t = node('table', undefined, 'rt'); addRow(t, headers, 'th'); rows.slice(0,5).forEach(r => addRow(t, r, 'td'));
+    const w = node('div', undefined, 'scroll'); w.appendChild(t);
+    const issues = node('p', inspect()); issues.style.whiteSpace = 'pre-line';
+    const d = node('details', undefined, 'plan'); d.appendChild(node('summary', 'Check variable types'));
+    headers.forEach((h,i) => {
+      const l = node('label', h, 'field'), s = node('select');
+      ['Numeric','Categorical','Ordinal','ID'].forEach(o => s.add(new Option(o,o))); s.value = types[i];
+      s.onchange = () => { types[i] = s.value; drawVars(); $('analysis').hidden = true; refreshData(); };
+      l.appendChild(s); d.appendChild(l);
+    });
+    box.append(node('h2', 'Data preview'), w, node('h2', 'Data check'), issues, d);
+  });
+}
+const baseRefresh = refreshData;
+refreshData = () => { baseRefresh(); showChecks(); };
+$('fsample').onclick = () => { $('bsample').onclick(); $('bout').textContent = ''; $('fdate').value = headers.indexOf('date'); $('fval').value = headers.indexOf('revenue'); };
+
+let runs = [], shown = null;
+const svgs = sel => [...document.querySelectorAll(sel)].map(s => new XMLSerializer().serializeToString(s));
+function record(name, kind, text, charts){
+  if(runs.length && runs[0].name === name && runs[0].text === text) return;
+  runs.unshift({name, kind, text, charts, at:Date.now(), on:false});
+  runs = runs.slice(0,30); listRuns();
+}
+function listRuns(){
+  const box = $('runs'); box.textContent = '';
+  if(!runs.length) return box.textContent = 'No analyses yet. Run one in any module and it will appear here.';
+  const t = node('table', undefined, 'rt'); addRow(t, ['Select','Analysis name','Module','Time'], 'th');
+  runs.forEach(r => {
+    const tr = t.insertRow(), c = node('input'); c.type = 'checkbox'; c.checked = r.on; c.setAttribute('aria-label', 'Select ' + r.name); c.onchange = () => r.on = c.checked;
+    tr.insertCell().appendChild(c);
+    [r.name, r.kind, new Date(r.at).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})].forEach(v => tr.insertCell().textContent = v);
+  });
+  const w = node('div', undefined, 'scroll'); w.appendChild(t); box.appendChild(w);
+}
+const picked = id => [...document.querySelectorAll(`#adv [data-role=${id}] input:checked`)].map(c => headers[+c.value]);
+function labName(){
+  const k = $('goal').value, type = $('goal').selectedOptions[0].text.replace(/ \(.*plan\)$/,'');
+  if(ADV[k]){ const y = picked('y').join(', '), other = ['x','g','h'].flatMap(picked).join(', '); return `${type}: ${y}${other ? ' with ' + other : ''}`; }
+  const a = headers[+$('a').value], b = headers[+$('b').value];
+  if(k === 'describe') return `${type}: ${a}`;
+  return ['anova','ttest'].includes(k) ? `${type}: ${a} by ${b}` : `${type}: ${a} and ${b}`;
+}
+new MutationObserver(() => {
+  const t = $('result').textContent;
+  if(!past.length || !t.includes('\n') || !past[past.length-1].endsWith(t)) return;
+  record(labName(), 'Statistics', t, svgs('#chart svg'));
+}).observe($('result'), {childList:true});
+const baseB = $('brun').onclick;
+$('brun').onclick = () => {
+  delete made.business; baseB();
+  const g = $('bgroup').value;
+  if(made.business) record(`Business analysis: ${headers[+$('brev').value]}${g !== '' ? ' by ' + headers[+g] : ''} (${$('bper').value})`, 'Business', made.business, svgs('#bout svg'));
+};
+const baseF = $('frun').onclick;
+$('frun').onclick = () => {
+  delete made.forecast; baseF();
+  if(made.forecast) record(`Forecast: ${headers[+$('fval').value]}, next ${$('fh').value} months`, 'Forecast', made.forecast, svgs('#fout svg'));
+};
+
+// Only drawing elements are rebuilt from saved charts
+function chartFrom(text){
+  const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+  if(svg.nodeName !== 'svg') return null;
+  svg.querySelectorAll('*').forEach(e => { if(!['rect','circle','text','title','line','path','g'].includes(e.nodeName)) e.remove(); });
+  [svg, ...svg.querySelectorAll('*')].forEach(e => [...e.attributes].forEach(a => { if(/^on|href|style/i.test(a.name)) e.removeAttribute(a.name); }));
+  return document.importNode(svg, true);
+}
+reportText = () => runs.filter(r => r.on).map(r => [r.name, r.text]);
+function render(rep){
+  const box = $('rout'); box.textContent = ''; shown = rep;
+  box.append(node('h1','Mokel Insight'), node('h2', rep.title), node('p', `${rep.type} · ${rep.date}`), node('h3','Executive summary'));
+  if(rep.ai) pretty(box, rep.ai); else box.append(node('p', `This report covers: ${rep.items.map(i => i.name).join('; ')}.`));
+  rep.items.forEach(i => {
+    box.append(node('h3', i.name)); pretty(box, i.text);
+    i.charts.map(chartFrom).filter(Boolean).forEach(s => { const d = node('div', undefined, 'chartbox'); d.append(node('p', s.getAttribute('aria-label') || 'Chart'), s); box.appendChild(d); });
+  });
+}
+draw = ai => {
+  const items = runs.filter(r => r.on);
+  if(!items.length){ $('rout').textContent = 'Tick at least one analysis in the table first.'; shown = null; return; }
+  const title = $('rtitle').value.trim();
+  render({title: !title || title === 'Mokel Insight Report' ? (items.length === 1 ? items[0].name : $('rtype').value) : title,
+    type: $('rtype').value, date: new Date().toLocaleDateString('en-GB'), ai: ai ? ai.replace(/[*#]/g,'') : '',
+    items: items.map(({name, text, charts}) => ({name, text, charts}))});
+};
+async function listSaved(){
+  const box = $('saved');
+  if(!window.mokelDb) return box.textContent = 'Saving needs the online database.';
+  const {data, error} = await (await window.mokelDb).from('saved_reports').select('id,title,created_at').order('created_at', {ascending:false});
+  box.textContent = '';
+  if(error) return box.textContent = 'Saved reports are not set up yet.';
+  if(!data.length) return box.textContent = 'No saved reports yet.';
+  data.forEach(r => {
+    const d = node('div', undefined, 'plan'), open = node('button','Open','btn'), del = node('button','Delete','btn alt');
+    open.type = del.type = 'button';
+    open.onclick = async () => {
+      const x = await (await window.mokelDb).from('saved_reports').select('content').eq('id', r.id).single();
+      if(x.data){ render(x.data.content); $('rout').scrollIntoView(); } else $('rnote').textContent = 'Could not open that report.';
+    };
+    del.onclick = async () => {
+      if(!confirm(`Delete "${r.title}"? This cannot be undone.`)) return;
+      const x = await (await window.mokelDb).from('saved_reports').delete().eq('id', r.id);
+      $('rnote').textContent = x.error ? 'Not deleted. Try again.' : 'Report deleted.'; listSaved();
+    };
+    d.append(node('strong', r.title), node('div', new Date(r.created_at).toLocaleDateString('en-GB')), open, del); box.appendChild(d);
+  });
+}
+$('rsave').onclick = async () => {
+  if(!shown || !window.mokelDb){ $('rnote').textContent = 'Generate a report first.'; return; }
+  $('rnote').textContent = 'Saving...';
+  const {error} = await (await window.mokelDb).from('saved_reports').insert({title: shown.title.slice(0,200), content: shown});
+  $('rnote').textContent = error ? 'Not saved. Check that mokel-reports.sql has been run.' : 'Report saved.'; listSaved();
+};
+addEventListener('hashchange', () => { if(user && location.hash === '#report'){ listRuns(); listSaved(); } });
+listRuns();
 
 </script>
 <script type="text/python" id="stats">
