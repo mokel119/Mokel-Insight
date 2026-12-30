@@ -120,6 +120,7 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 #chip{margin:0 .6rem;padding:.5rem .8rem;border:1px solid #b79cff;border-radius:10px;font-size:.82rem}#chip[hidden]{display:none}#chip button{background:none;border:0;color:inherit;font-size:1rem;cursor:pointer}
 #mic{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #3d2b66;background:transparent;color:#f1ecff;cursor:pointer}#mic.on{background:#d33b4f}
 #q{resize:none;font:inherit;line-height:1.3}#voice{margin:0 .8rem;font-size:.82rem}#voice[hidden]{display:none}#mic:disabled{opacity:.5}
+.pw{display:block;position:relative}.pw input{width:100%;padding-right:3rem!important}.pw button{position:absolute;right:.2rem;bottom:0;top:0;margin:auto 0;width:44px;height:44px;border:0;background:none;color:var(--mute);cursor:pointer}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -163,6 +164,8 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 <p>Fonts and statistics libraries are downloaded from third-party services, which can see your IP address. Booking and feedback are sent only when you send the email yourself. This notice will change when online accounts are added.</p><a class="btn" href="#home">Home</a></section>
 <section data-view="feedback" hidden><h1>Feedback</h1><p>Tell us what worked and what did not. Do not include private research data.</p>
 <label class="field">Your message<textarea id="fb" rows="4"></textarea></label><button class="btn" id="fbsend">Prepare email</button><p><a href="#feedback" onclick="location.href='mailto:'+CONTACT+'?subject=Mokel%20feedback&body='+encodeURIComponent(document.getElementById('fb').value);return false">Or send it by email instead</a></p><p id="fbmsg" role="status"></p><a href="#home">Home</a></section>
+<section data-view="set-password" hidden><h1>Create your password</h1><p>One last step. You can then log in with Google or with your email and this password.</p>
+<form id="pwform"><label class="field">New password (at least 8 characters)<input id="pw1" type="password" minlength="8" required autocomplete="new-password"></label><label class="field">Type it again<input id="pw2" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn">Save and continue</button><button class="btn alt" type="button" onclick="document.getElementById('out').click()">Log out</button><p id="pwmsg" role="alert"></p></form></section>
 <section data-view="director-login" hidden><h1>Director login</h1>
 <form id="dform"><label class="field">Email<input id="demail" type="email" required></label><label class="field">Password<input id="dpass" type="password" required></label><button class="btn">Log in</button></form>
 <button class="gbtn" type="button" id="dgoogle"><img src="https://developers.google.com/identity/images/g-logo.png" alt="" width="20" height="20">Continue with Google</button>
@@ -490,10 +493,12 @@ function route(){
   document.querySelector('.bar details').open = false;
   const part = ['services','how','plans','about','contact'].includes(v) ? v : '';
   if(part) v = 'home';
-  if(!['home','register','login','forgot-password','reset-password','dash','lab','sessions','privacy','feedback','director','director-login'].includes(v)) v = 'home';
+  if(!['home','register','login','forgot-password','reset-password','dash','lab','sessions','privacy','feedback','director','director-login','set-password'].includes(v)) v = 'home';
   if((v === 'lab' || v === 'dash') && !user){ location.replace('#login'); return; }
   if(v === 'director' && !user){ location.replace('#director-login'); return; }
   if((v === 'login' || v === 'register') && user){ location.replace('#dash'); return; }
+  if(window.needPw && v !== 'set-password' && v !== 'privacy'){ location.replace('#set-password'); return; }
+  if(v === 'set-password' && !window.needPw){ location.replace(user ? '#dash' : '#login'); return; }
   document.querySelectorAll('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
   document.querySelector('footer:not(#contact)').hidden = v === 'home';
   part ? $(part).scrollIntoView() : scrollTo(0,0);
@@ -1002,7 +1007,7 @@ if(SUPABASE_URL && SUPABASE_KEY){
     $('resetMsg').textContent = 'Updating password...';
     try{
       const db = await ready;
-      const {error} = await db.auth.updateUser({password});
+      const {error} = await db.auth.updateUser({password, data:{password_set:true}});
       if(error){ $('resetMsg').textContent = error.message; return; }
       $('resetMsg').textContent = 'Password updated. Returning to login...';
       await db.auth.signOut({scope:'local'});
@@ -1149,7 +1154,42 @@ if(SUPABASE_URL && SUPABASE_KEY){
     }catch(err){ console.error(err); $('dnote').textContent = 'Email not sent. Check the mokel-email function.'; }
     $('dsend').disabled = false;
   };
+  // ---- New Google accounts create a password first ----
+  const beforePw = signedIn;
+  signedIn = async (db, u) => {
+    const ways = u.app_metadata?.providers || [];
+    window.needPw = ways.includes('google') && !ways.includes('email') && !u.user_metadata?.password_set;
+    await beforePw(db, u);
+    if(window.needPw) route();
+  };
+  $('pwform').onsubmit = async e => {
+    e.preventDefault();
+    if($('pw1').value !== $('pw2').value){ $('pwmsg').textContent = 'The two passwords do not match.'; return; }
+    $('pwmsg').textContent = 'Saving...';
+    try{
+      const {error} = await (await ready).auth.updateUser({password:$('pw1').value, data:{password_set:true}});
+      if(error){ $('pwmsg').textContent = error.message; return; }
+      window.needPw = false; e.target.reset(); $('pwmsg').textContent = '';
+      location.replace('#dash'); route();
+    }catch(err){ $('pwmsg').textContent = 'Could not save. Check your connection and try again.'; }
+  };
+
 }
+
+// Eye button to show or hide each password
+document.querySelectorAll('input[type=password]').forEach(input => {
+  const wrap = document.createElement('span'); wrap.className = 'pw';
+  input.before(wrap);
+  const b = document.createElement('button'); b.type = 'button';
+  const set = show => {
+    input.type = show ? 'text' : 'password';
+    b.innerHTML = `<i class="fa-solid fa-eye${show ? '-slash' : ''}" aria-hidden="true"></i>`;
+    b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  };
+  b.onclick = () => set(input.type === 'password');
+  wrap.append(input, b); set(false);
+  input.form?.addEventListener('reset', () => set(false));
+});
 
 </script>
 <script type="text/python" id="stats">
