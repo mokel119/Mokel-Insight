@@ -121,6 +121,9 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 #mic{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #3d2b66;background:transparent;color:#f1ecff;cursor:pointer}#mic.on{background:#d33b4f}
 #q{resize:none;font:inherit;line-height:1.3}#voice{margin:0 .8rem;font-size:.82rem}#voice[hidden]{display:none}#mic:disabled{opacity:.5}
 .pw{display:block;position:relative}.pw input{width:100%;padding-right:3rem!important}.pw button{position:absolute;right:.2rem;bottom:0;top:0;margin:auto 0;width:44px;height:44px;border:0;background:none;color:var(--mute);cursor:pointer}
+.mods{display:grid;gap:.8rem}.mods .plan{margin:0}.grid{display:grid;gap:0 1rem}.grid select,.field select{display:block;width:100%;margin-top:.3rem;padding:.6rem;font:inherit}.chartbox{background:#fff;color:#1c0f36;border-radius:12px;padding:.6rem;margin:.8rem 0}#rout p{white-space:pre-wrap}.wide{min-width:0}
+@media screen and (min-width:800px){.mods{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}main>section.wide{max-width:none!important}}
+@media print{[data-view=report] .field,[data-view=report]>p,[data-view=report]>h1{display:none}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -131,7 +134,7 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 <div id="voice" role="status" hidden></div>
 <form id="ask"><label id="clip" hidden for="cfile" aria-label="Attach data" style="font-size:1.4rem;cursor:pointer">📎</label><input type="file" id="cfile" accept=".csv,.xlsx,.xls" hidden><textarea id="q" rows="2" placeholder="Type your question" aria-label="Your question"></textarea><button type="button" id="mic" aria-label="Speak your question"><i class="fa-solid fa-microphone" aria-hidden="true"></i></button><button class="btn" style="margin:0">Send</button></form></div>
 <div id="splash"><div>Mokel<br>Data and Analytics<i></i></div></div>
-<header class="bar"><a class="logo" href="#home"><i>M</i>MOKEL</a><div class="deskmenu"><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a></div><div class="right"><a class="book" href="#sessions">Book a session</a><details><summary aria-label="Menu">☰</summary><div class="menu"><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a><a href="#sessions">Book a session</a><a href="#login" id="account">Log in</a></div></details></div></header>
+<header class="bar"><a class="logo" href="#home"><i>M</i>MOKEL</a><div class="deskmenu"><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a></div><div class="right"><a class="book" href="#sessions">Book a session</a><details><summary aria-label="Menu">☰</summary><div class="menu"><div id="wsmenu" hidden><a href="#dash">Main Dashboard</a><a href="#bi">Business Intelligence</a><a href="#lab">Statistical Laboratory</a><a href="#prep">Data Preparation</a><a href="#predict">Predictive Analytics</a><a href="#report">Report Generator</a></div><a href="#home">Home</a><a href="#services">What we do</a><a href="#how">How it works</a><a href="#plans">Packages</a><a href="#about">About</a><a href="#sessions">Book a session</a><a href="#login" id="account">Log in</a></div></details></div></header>
 <div data-view="home" style="background:#FFFFFF;color:#1C0F36"><section style="background:linear-gradient(#1C0F36,#35205F);color:#FFFFFF"><div style="padding:48px 24px 0;display:flex;flex-direction:column;gap:20px"><div style="color:#FFB547;font-size:12px;font-weight:800;letter-spacing:.24em">DATA · CLARITY · DECISIONS</div><h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:34px;line-height:1.02;letter-spacing:-.025em">Every number<br>has a <em style="color:#FFB547">story.</em></h1><p style="margin:0;line-height:1.75;color:#D9CEF2">We help students, researchers and organisations read theirs with confidence.</p><a href="#login" style="display:block;text-align:center;padding:17px;border-radius:40px;border:1px solid #FFB547;background:#FFB547;color:#1C0F36;font-weight:800;text-decoration:none">Log in</a><a href="#register" style="display:block;text-align:center;padding:17px;border-radius:40px;border:1px solid #7C68A8;background:transparent;color:#FFFFFF;font-weight:800;text-decoration:none">Register</a></div><svg role="img" aria-label="Bell curves layered like hills under a setting sun" viewBox="0 0 390 330" style="display:block;width:100%"><circle cx="280" cy="112" r="66" fill="#FFB547"/><circle cx="280" cy="112" r="86" fill="none" stroke="#FFB547" stroke-opacity=".35"/><circle cx="280" cy="112" r="108" fill="none" stroke="#FFB547" stroke-opacity=".15" stroke-dasharray="2 8"/><g fill="#FFFFFF"><circle cx="34" cy="70" r="2"/><circle cx="70" cy="112" r="3"/><circle cx="112" cy="58" r="2"/><circle cx="158" cy="92" r="2"/><circle cx="214" cy="40" r="3"/><circle cx="352" cy="142" r="2"/><circle cx="322" cy="36" r="2"/><circle cx="56" cy="170" r="2"/></g><path d="M0 270C40 270 75 120 130 120S220 270 390 270V330H0Z" fill="#7A4BD0"/><path d="M0 292C182 292 217 164 272 164S362 292 390 292V330H0Z" fill="#FF7A66"/><path d="M0 312C80 312 115 202 170 202S260 312 390 312V330H0Z" fill="#3B2170"/><path d="M0 312C80 312 115 202 170 202S260 312 390 312" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><path d="M170 202V330" stroke="#FFFFFF" stroke-dasharray="3 6"/><text x="180" y="228" fill="#FFFFFF" font-size="16" font-style="italic">μ</text><path d="M0 330C160 330 195 282 250 282S340 330 390 330V330H0Z" fill="#F6F1FF"/></svg></section><section id="services" style="padding:40px 22px;background:#F6F1FF"><h2 style="margin:0 0 20px;font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.2;color:#1C0F36">What we do</h2><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Analyse your data</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">The right test, clearly explained.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Use Mokel Insight</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Upload, run and download results.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Learn statistics</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Practical, hands-on training.</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(28,15,54,.07)"><svg aria-hidden="true" style="flex:none" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#5F35B5"/><path d="M7 13.5L11 17.5L19 9" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><div><strong style="display:block;font-size:16px;font-weight:800;color:#1C0F36">Get expert advice</strong><span style="font-size:14px;line-height:1.6;color:#655F7A">Support for surveys and research.</span></div></li></ul></section><section id="how" style="padding:60px 22px;background:#1C0F36;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#B99CF5;text-align:center">HOW IT WORKS</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#FFFFFF">From question to answer</h2><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">01</div><h3 style="margin:10px 0 6px">Tell us your question</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">What do you want to find out?</p></div><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">02</div><h3 style="margin:10px 0 6px">Share your data</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">We check every variable first.</p></div><div style="background:#322158;border:1px solid #574487;border-radius:24px;padding:24px;color:#FFFFFF"><div style="font-size:22px;font-weight:800;color:#B99CF5;line-height:1">03</div><h3 style="margin:10px 0 6px">Get clear results</h3><p style="margin:0;line-height:1.6;color:#D5CBEE">Tables, charts and plain explanations.</p></div><svg aria-hidden="true" viewBox="0 0 390 90" style="display:block;width:100%"><path d="M0 80C90 80 120 8 195 8S300 80 390 80" fill="none" stroke="#8B63D6" stroke-width="2"/><path d="M0 88C110 88 140 34 215 34S310 70 390 62" fill="none" stroke="#8B63D6" stroke-width="2" stroke-dasharray="3 7"/><g fill="#8B63D6"><circle cx="70" cy="56" r="5"/><circle cx="130" cy="30" r="3"/><circle cx="195" cy="8" r="7"/><circle cx="268" cy="44" r="4"/><circle cx="330" cy="72" r="5"/></g></svg></section><section id="plans" style="padding:60px 22px;background:#FFFFFF;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#7443C9;text-align:center">FLEXIBLE PACKAGES</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#231542">Choose the support you need</h2><div style="border:1px solid #E7E2F4;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Normal</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Essential analysis</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Data checks</li><li>Descriptive statistics</li><li>Summary report</li></ul></div><div style="border:2px solid #7443C9;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Medium</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Deeper answers</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Everything in Normal</li><li>Hypothesis tests and charts</li><li>One review session</li></ul></div><div style="border:1px solid #E7E2F4;border-radius:28px;padding:28px"><h3 style="margin:0;font-size:19px">Premium</h3><p style="margin:6px 0 16px;color:#655F7A;font-size:14px">Full research support</p><div style="font-size:20px;font-weight:800;color:#5F35B5">Contact us</div><ul style="padding-left:18px;line-height:2;color:#655F7A"><li>Everything in Medium</li><li>Advanced modelling</li><li>Guidance on presenting findings</li></ul></div></section><section id="about" style="padding:60px 22px;background:#FFFFFF;display:flex;flex-direction:column;gap:18px"><div style="font-size:12px;font-weight:800;letter-spacing:.18em;color:#7443C9;text-align:center">ABOUT MOKEL</div><h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.12;text-align:center;color:#231542">Clear analysis, honest answers</h2><p style="margin:0;text-align:center;line-height:1.75;color:#655F7A">We turn research and organisational data into clear, dependable answers.</p><div style="background:linear-gradient(135deg,#5F35B5,#38206F);border-radius:30px;padding:34px 26px;color:#FFFFFF;display:flex;flex-direction:column;gap:16px;margin-top:24px"><h2 style="margin:0;font-size:22px;line-height:1.15">Bring your data. Leave with understanding.</h2><a href="#sessions" style="display:block;text-align:center;padding:16px;border-radius:14px;border:1px solid #FFFFFF;background:#FFFFFF;color:#5F35B5;font-weight:800;text-decoration:none">Book a session</a></div></section><p style="text-align:center;padding:0 1rem"><a href="#privacy">Privacy notice</a> · <a href="#feedback">Send feedback</a> · <a href="#director-login">Director</a></p><footer id="contact" style="background:#1D1430;color:#CFC6E6;padding:36px 22px;line-height:2;font-size:14px"><strong style="color:#FFFFFF">MOKEL INSIGHT</strong><br>Email: Mokelinsight@gmail.com<br>WhatsApp: 09012052217<br>Address: Nigeria<div style="border-top:1px solid #4A3D6B;margin-top:16px;padding-top:12px">© 2026 Mokel Insight. All rights reserved.</div></footer></div>
 <main>
 <section data-view="register" hidden><h1>Create your account</h1><p>Start on the Free plan.</p>
@@ -151,6 +154,7 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 <form id="resetForm"><label class="field">New password<input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></label><label class="field">Confirm new password<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn">Update password</button><p id="resetMsg" role="alert"></p></form></section>
 <section data-view="dash" hidden>
 <div class="welcome"><h1 id="hello"></h1><p>Your research workspace is ready.</p><a class="btn" href="#lab">Start an analysis</a></div>
+<p id="welcome2"></p><div class="mods"><div class="plan"><strong>Business Intelligence Centre</strong><p>Monitor performance and key measures.</p><a class="btn" href="#bi">Open Business Intelligence</a></div><div class="plan"><strong>Statistical Laboratory</strong><p>Hypothesis tests, regression and advanced procedures.</p><a class="btn" href="#lab">Open Statistical Laboratory</a></div><div class="plan"><strong>Data Preparation Studio</strong><p>Clean, organise and transform datasets.</p><a class="btn" href="#prep">Open Data Preparation</a></div><div class="plan"><strong>Predictive Analytics Centre</strong><p>Explore trends and forecast.</p><a class="btn" href="#predict">Open Predictive Analytics</a></div><div class="plan"><strong>AI Report Generator</strong><p>Turn results into reports.</p><a class="btn" href="#report">Generate Reports</a></div><div class="plan"><strong>Mokel AI Assistant</strong><p>Ask about your data or the platform.</p><button type="button" class="btn" id="aibtn">Open Assistant</button></div></div><h2>Recent activity</h2><div id="recent"></div><h2>Account overview</h2><p>Plan: <strong id="myplan">Free</strong> · Status: signed in</p>
 <div id="stat" class="tiles" style="margin-top:.7rem"><div><span id="count">0</span>Analyses run</div><div><span>Free</span>Your plan</div></div>
 <h2>Quick actions</h2><div class="tiles"><a href="#lab"><span aria-hidden="true">📊</span>New analysis</a><button id="try"><span aria-hidden="true">🧪</span>Practise with sample data</button><a href="#sessions"><span aria-hidden="true">📅</span>Book a session</a><button onclick="document.getElementById('guide').scrollIntoView()"><span aria-hidden="true">🧭</span>Which test do I need?</button></div>
 <h2>Recent analyses</h2><div id="history"></div>
@@ -178,6 +182,10 @@ main>section:not([data-view=dash]):not([data-view=lab]){max-width:520px;margin:0
 <details class="plan"><summary>Contact and footer details</summary><form id="dsave"><label class="field">WhatsApp number<input id="s_whatsapp" type="text" required></label><label class="field">Email<input id="s_email" type="email" required></label><label class="field">Phone<input id="s_phone" type="text" required></label><label class="field">Address<input id="s_address" type="text" required></label><button class="btn">Save</button></form></details>
 <details class="plan"><summary>Feedback</summary><div id="dfeedback"></div></details>
 <details class="plan"><summary>Bookings</summary><div id="dbookings"></div></details></section>
+<section data-view="bi" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>Business Intelligence Centre</h1><p>Revenue, costs, profit and performance from your own records.</p><label class="btn alt">Upload CSV or Excel<input class="up" type="file" accept=".csv,.xlsx,.xls" hidden></label><p class="dsinfo">No dataset loaded yet.</p><button type="button" class="btn alt" id="bsample">Try sample business data</button><div class="grid"><label class="field">Date<select id="bdate"></select></label><label class="field">Revenue or sales<select id="brev"></select></label><label class="field">Expenditure<select id="bexp"></select></label><label class="field">Product, branch or department<select id="bgroup"></select></label><label class="field">Summarise by<select id="bper"><option value="month">month</option><option value="quarter">quarter</option><option value="year">year</option></select></label><label class="field">Revenue target (optional)<input id="btarget" inputmode="numeric"></label></div><button type="button" class="btn" id="brun">Analyse business</button><div id="bout"></div></section>
+<section data-view="prep" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>Data Preparation Studio</h1><p>Clean once, then use the same data in every module.</p><label class="btn alt">Upload CSV or Excel<input class="up" type="file" accept=".csv,.xlsx,.xls" hidden></label><p class="dsinfo">No dataset loaded yet.</p><div><button type="button" class="btn alt" id="pclean">Standardise text</button><button type="button" class="btn alt" id="pdup">Remove duplicates</button><button type="button" class="btn alt" id="pfill">Fill missing</button><button type="button" class="btn alt" id="pdrop">Drop missing rows</button></div><div class="grid"><label class="field">Transform column<select id="tcol"></select></label><label class="field">Transformation<select id="thow"><option value="log">Natural log</option><option value="z">Standardise (z-score)</option></select></label></div><button type="button" class="btn alt" id="ptran">Add transformed column</button><button type="button" class="btn" id="pdown">Download cleaned CSV</button><p id="pnote" role="status"></p><p id="pissues" style="white-space:pre-line"></p><div class="scroll"><table id="pview"></table></div><p>Check variable types in the <a href="#lab">Statistical Laboratory</a>.</p></section>
+<section data-view="predict" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>Predictive Analytics Centre</h1><p>Monthly forecasting with a simple accuracy test.</p><label class="btn alt">Upload CSV or Excel<input class="up" type="file" accept=".csv,.xlsx,.xls" hidden></label><p class="dsinfo">No dataset loaded yet.</p><div class="grid"><label class="field">Date<select id="fdate"></select></label><label class="field">Value to forecast<select id="fval"></select></label><label class="field">Months ahead (1 to 12)<input id="fh" type="number" min="1" max="12" value="3"></label><label class="field">What-if change (%)<input id="fadj" type="number" value="0"></label></div><button type="button" class="btn" id="frun">Forecast</button><div id="fout"></div></section>
+<section data-view="report" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>AI Report Generator</h1><p>Build a report from the results you produced in this session.</p><label class="field">Title<input id="rtitle" value="Mokel Insight Report"></label><label class="field">Type<select id="rtype"><option>Business performance report</option><option>Statistical report</option><option>Research report</option><option>Executive summary</option></select></label><button type="button" class="btn" id="rmake">Generate report</button><button type="button" class="btn alt" id="rai">Add AI summary</button><button type="button" class="btn alt" id="rword">Download Word</button><button type="button" class="btn alt" onclick="print()">Print or save PDF</button><div id="rout"></div></section>
 <section data-view="sessions" hidden>
 <h1>Book a session</h1><p>Tell us what you need help with. Your email app will open so you can send the request.</p>
 <form id="book"><label class="field">Your name<input id="bname" required></label>
@@ -493,8 +501,8 @@ function route(){
   document.querySelector('.bar details').open = false;
   const part = ['services','how','plans','about','contact'].includes(v) ? v : '';
   if(part) v = 'home';
-  if(!['home','register','login','forgot-password','reset-password','dash','lab','sessions','privacy','feedback','director','director-login','set-password'].includes(v)) v = 'home';
-  if((v === 'lab' || v === 'dash') && !user){ location.replace('#login'); return; }
+  if(!['home','register','login','forgot-password','reset-password','dash','lab','sessions','privacy','feedback','director','director-login','set-password','bi','prep','predict','report'].includes(v)) v = 'home';
+  if(['lab','dash','bi','prep','predict','report'].includes(v) && !user){ location.replace('#login'); return; }
   if(v === 'director' && !user){ location.replace('#director-login'); return; }
   if((v === 'login' || v === 'register') && user){ location.replace('#dash'); return; }
   if(window.needPw && v !== 'set-password' && v !== 'privacy'){ location.replace('#set-password'); return; }
@@ -1161,6 +1169,8 @@ if(SUPABASE_URL && SUPABASE_KEY){
     window.needPw = ways.includes('google') && !ways.includes('email') && !u.user_metadata?.password_set;
     await beforePw(db, u);
     if(window.needPw) route();
+    const pl = await db.from('profiles').select('plan').eq('id', u.id).single();
+    const p = pl.data?.plan || 'free'; $('myplan').textContent = p[0].toUpperCase() + p.slice(1);
   };
   $('pwform').onsubmit = async e => {
     e.preventDefault();
@@ -1190,6 +1200,195 @@ document.querySelectorAll('input[type=password]').forEach(input => {
   wrap.append(input, b); set(false);
   input.form?.addEventListener('reset', () => set(false));
 });
+
+// ================= Workspace modules (all share the loaded dataset) =================
+const MODS = {bi:'Business Intelligence', lab:'Statistical Laboratory', prep:'Data Preparation', predict:'Predictive Analytics', report:'Report Generator'};
+const node = (tag, text, cls) => { const e = document.createElement(tag); if(text !== undefined) e.textContent = text; if(cls) e.className = cls; return e; };
+const num = v => { const t = String(v ?? '').replace(/[₦$,\s]/g,''); return t !== '' && Number.isFinite(+t) ? +t : NaN; };
+const day = v => { let m = /^(\d{4})-(\d{1,2})/.exec(v); if(m) return [+m[1], +m[2]]; m = /^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/.exec(v); return m && +m[2] <= 12 ? [+m[3], +m[2]] : null; };
+const money = x => x.toLocaleString('en-NG', {maximumFractionDigits:2});
+const made = {};   // outputs that can go into a report
+const actKey = () => 'mokel-activity-' + user;
+const activity = () => { try{ return JSON.parse(localStorage.getItem(actKey())) || []; }catch(e){ return []; } };
+function log(text, view){ try{ localStorage.setItem(actKey(), JSON.stringify([{text, view, at:Date.now()}, ...activity()].slice(0,8))); }catch(e){} }
+const baseLoad = load;
+load = text => { baseLoad(text); if(!$('work').hidden) refreshData(); };
+
+function options(id, list, none){
+  const s = $(id), old = s.value; s.textContent = '';
+  if(none) s.add(new Option(none, ''));
+  list.forEach(i => s.add(new Option(headers[i], i))); if([...s.options].some(o => o.value === old)) s.value = old;
+}
+function refreshData(){
+  const all = headers.map((h,i) => i);
+  const nums = all.filter(i => { const v = present(i); return v.length && v.every(x => !isNaN(num(x))); });
+  const dates = all.filter(i => { const v = present(i); return v.length && v.every(day); });
+  const cats = all.filter(i => !nums.includes(i) && !dates.includes(i));
+  options('bdate', dates, 'No date column'); options('brev', nums); options('bexp', nums, 'None'); options('bgroup', cats, 'None');
+  options('fdate', dates); options('fval', nums); options('tcol', nums);
+  if(dates.length){ if(!$('bdate').value) $('bdate').value = dates[0]; }
+  document.querySelectorAll('.dsinfo').forEach(e => e.textContent = rows.length ? `Current dataset: ${rows.length} rows, ${headers.length} columns.` : 'No dataset loaded yet.');
+  const t = $('pview'); t.textContent = ''; addRow(t, headers, 'th'); rows.slice(0,8).forEach(r => addRow(t, r, 'td'));
+  $('pissues').textContent = rows.length ? inspect() : '';
+}
+function bars(box, title, data, dashedFrom = data.length){
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS,'svg'), show = data.slice(-18);
+  const skip = data.length - show.length, top = Math.max(0, ...show.map(d => d[1])), low = Math.min(0, ...show.map(d => d[1]));
+  const y = v => 150 - (v-low)/((top-low)||1)*130, w = 320/show.length;
+  svg.setAttribute('viewBox','0 0 320 190'); svg.setAttribute('role','img'); svg.setAttribute('aria-label', title);
+  const add = (tag, at, text) => { const e = document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k, at[k]); if(text) e.textContent = text; svg.appendChild(e); return e; };
+  show.forEach(([k,v],n) => {
+    const pred = n + skip >= dashedFrom;
+    add('rect', {x:n*w+2, y:Math.min(y(v),y(0)), width:Math.max(2,w-4), height:Math.abs(y(v)-y(0)), fill:pred ? '#ffe0a8' : '#5f35b5', stroke:pred ? '#b97800' : 'none', 'stroke-dasharray':'3 2'})
+      .appendChild(document.createElementNS(NS,'title')).textContent = `${k}: ${money(v)}${pred ? ' (predicted)' : ''}`;
+    add('text', {x:n*w+w/2, y:163, 'font-size':7, fill:'#655f7a', transform:`rotate(35 ${n*w+w/2} 163)`}, String(k).slice(0,9));
+  });
+  const d = node('div', undefined, 'chartbox'); d.append(node('h3', title), svg); box.appendChild(d);
+}
+function totals(keyOf, col){
+  const t = new Map();
+  rows.forEach(r => { const k = keyOf(r), v = num(r[col]); if(k !== null && !isNaN(v)) t.set(k, (t.get(k)||0) + v); });
+  return t;
+}
+const periodKey = (dc, p) => r => { const d = day(r[dc]); if(!d) return null; return p === 'year' ? String(d[0]) : p === 'quarter' ? `${d[0]} Q${Math.ceil(d[1]/3)}` : `${d[0]}-${String(d[1]).padStart(2,'0')}`; };
+
+$('brun').onclick = () => {
+  const out = $('bout'); out.textContent = '';
+  if(!rows.length || $('brev').value === '') return out.textContent = 'Load a dataset with a numeric revenue or sales column.';
+  const rev = +$('brev').value, exp = $('bexp').value, dc = $('bdate').value, g = $('bgroup').value, target = num($('btarget').value);
+  const sum = c => rows.reduce((a,r) => a + (num(r[c]) || 0), 0);
+  const R = sum(rev), E = exp === '' ? null : sum(+exp), lines = [`Total ${headers[rev]}: ${money(R)}`];
+  if(E !== null) lines.push(`Total ${headers[+exp]}: ${money(E)}`, `${R-E >= 0 ? 'Profit' : 'Loss'}: ${money(Math.abs(R-E))}`, `Margin: ${R ? ((R-E)/R*100).toFixed(1) : '0'}%`);
+  if(!isNaN(target) && target > 0) lines.push(`KPI: ${(R/target*100).toFixed(1)}% of target`);
+  const kpi = node('div', undefined, 'tiles'); lines.forEach(l => kpi.appendChild(node('div', l))); out.appendChild(kpi);
+  if(dc !== ''){
+    const key = periodKey(+dc, $('bper').value), by = [...totals(key, rev)].sort();
+    bars(out, `${headers[rev]} by ${$('bper').value}`, by);
+    if(exp !== ''){ const cost = totals(key, +exp); bars(out, 'Profit or loss by period', by.map(([k,v]) => [k, v - (cost.get(k)||0)])); }
+    if(by.length > 1){ const [a,b] = by.slice(-2), ch = a[1] ? (b[1]-a[1])/Math.abs(a[1])*100 : 0; lines.push(`Latest period ${b[0]} changed ${ch.toFixed(1)}% from ${a[0]} (check both periods are complete)`); out.appendChild(node('p', lines.at(-1))); }
+  }
+  if(g !== ''){
+    const by = [...totals(r => r[g] || '(blank)', rev)].sort((a,b) => b[1]-a[1]);
+    bars(out, `${headers[rev]} by ${headers[+g]}`, by.slice(0,12));
+    lines.push(`Highest ${headers[+g]}: ${by[0][0]} (${money(by[0][1])}). Lowest: ${by.at(-1)[0]} (${money(by.at(-1)[1])}).`); out.appendChild(node('p', lines.at(-1)));
+  }
+  made.business = lines.join('\n'); log('Business analysis of ' + headers[rev], 'bi');
+};
+
+function trendLine(y){ const n = y.length, mx = (n-1)/2, my = y.reduce((a,b) => a+b,0)/n; let s = 0, q = 0; y.forEach((v,i) => { s += (i-mx)*(v-my); q += (i-mx)**2; }); const b = s/q; return i => my + b*(i-mx); }
+$('frun').onclick = () => {
+  const out = $('fout'); out.textContent = '';
+  if($('fdate').value === '' || $('fval').value === '') return out.textContent = 'You need a date column and a numeric column.';
+  const m = [...totals(periodKey(+$('fdate').value, 'month'), +$('fval').value)].sort();
+  if(m.length < 8) return out.textContent = `Only ${m.length} months found. At least 8 are needed.`;
+  const idx = k => { const [a,b] = k.split('-').map(Number); return a*12 + b - 1; };
+  if(idx(m.at(-1)[0]) - idx(m[0][0]) + 1 !== m.length) return out.textContent = 'Some months are missing. Fill the gaps before forecasting.';
+  const y = m.map(x => x[1]), h = Math.min(12, Math.max(1, +$('fh').value || 3)), adj = 1 + (+$('fadj').value || 0)/100;
+  const k = Math.max(2, Math.round(y.length*.2)), train = y.slice(0,-k), test = y.slice(-k), line = trendLine(train);
+  const mae = f => test.reduce((a,v,i) => a + Math.abs(v - f(i)), 0)/k;
+  const trend = mae(i => line(train.length+i)), naive = mae(() => train.at(-1));
+  const use = trend <= naive ? trendLine(y) : () => y.at(-1), err = Math.min(trend, naive);
+  const next = [...Array(h)].map((_,i) => { const t = idx(m.at(-1)[0]) + i + 1; return [`${Math.floor(t/12)}-${String(t%12+1).padStart(2,'0')}`, use(y.length+i)*adj]; });
+  bars(out, 'History (purple) and forecast (dashed)', [...m, ...next], m.length);
+  const text = [`Method: ${trend <= naive ? 'linear trend' : 'last value carried forward'} (the better of the two on the last ${k} months)`,
+    `Average test error: ${money(err)}`, adj !== 1 ? `Scenario: forecast adjusted by ${$('fadj').value}% (an assumption you chose)` : '',
+    ...next.map(([p,v]) => `${p} predicted: ${money(v)}`), 'Predictions assume past patterns continue. Seasons, shocks and new conditions are not modelled.'].filter(Boolean).join('\n');
+  out.appendChild(node('p', text)).style.whiteSpace = 'pre-line';
+  made.forecast = `Forecast of ${headers[+$('fval').value]}\n${text}`; log('Forecast of ' + headers[+$('fval').value], 'predict');
+};
+
+// ----- Data preparation -----
+function apply(change, note){
+  if(!rows.length) return;
+  change(); refreshData(); drawVars();
+  $('info').textContent = `${rows.length} rows, ${headers.length} variables.`;
+  const t = $('preview'); t.textContent = ''; addRow(t, headers, 'th'); rows.slice(0,5).forEach(r => addRow(t, r, 'td'));
+  $('analysis').hidden = true; $('pnote').textContent = note;
+}
+$('pdup').onclick = () => { const n = rows.length; apply(() => rows = [...new Map(rows.map(r => [JSON.stringify(r), r])).values()], ''); $('pnote').textContent = `${n - rows.length} duplicate rows removed.`; };
+$('pclean').onclick = () => apply(() => {
+  rows = rows.map(r => r.map(v => isMissing(v.trim()) ? '' : v.trim().replace(/\s+/g,' ')));
+  headers.forEach((h,i) => { if(types[i] !== 'Categorical') return; const first = {}; rows.forEach(r => r[i] = first[r[i].toLowerCase()] ||= r[i]); });
+}, 'Spaces and category capital letters standardised.');
+$('pfill').onclick = () => apply(() => headers.forEach((h,i) => {
+  const v = present(i); if(!v.length || types[i] === 'ID') return;
+  let fill;
+  if(types[i] === 'Numeric' && v.every(isNumber)){ const s = v.map(Number).sort((a,b) => a-b); fill = String((s[(s.length-1)>>1] + s[s.length>>1])/2); }
+  else { const c = {}; v.forEach(x => c[x] = (c[x]||0)+1); fill = Object.entries(c).sort((a,b) => b[1]-a[1])[0][0]; }
+  rows.forEach(r => { if(isMissing(r[i])) r[i] = fill; });
+}), 'Missing values filled with the median or most common value. State this in your report.');
+$('pdrop').onclick = () => apply(() => rows = rows.filter(r => !r.some(isMissing)), 'Rows with missing values removed.');
+$('ptran').onclick = () => {
+  const c = +$('tcol').value, how = $('thow').value; if($('tcol').value === '') return;
+  const v = present(c).map(num), mean = v.reduce((a,b) => a+b,0)/v.length, sd = Math.sqrt(v.reduce((a,b) => a+(b-mean)**2,0)/(v.length-1));
+  if(how === 'log' && v.some(x => x <= 0)) return $('pnote').textContent = 'Log needs values above zero.';
+  if(how === 'z' && !sd) return $('pnote').textContent = 'This column does not vary.';
+  apply(() => { headers = [...headers, `${how}_${headers[c]}`]; types = [...types, 'Numeric']; rows = rows.map(r => [...r, isNaN(num(r[c])) ? '' : String(+(how === 'log' ? Math.log(num(r[c])) : (num(r[c])-mean)/sd).toFixed(5))]); }, 'New column added.');
+};
+$('pdown').onclick = () => {
+  if(!rows.length) return;
+  const cell = v => { let s = String(v); if(/^[=+\-@]/.test(s) && !isNumber(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; };
+  const a = node('a'); a.href = URL.createObjectURL(new Blob([[headers, ...rows].map(r => r.map(cell).join(',')).join('\n')], {type:'text/csv'}));
+  a.download = 'mokel-cleaned-data.csv'; a.click(); log('Downloaded a cleaned dataset', 'prep');
+};
+
+// ----- Report generator -----
+function reportText(){
+  const parts = [];
+  if(rows.length) parts.push(['Dataset', `${rows.length} records and ${headers.length} variables: ${headers.join(', ')}.`]);
+  if(made.business) parts.push(['Business performance', made.business]);
+  if(made.forecast) parts.push(['Forecast', made.forecast]);
+  past.slice(-5).forEach((t,i) => parts.push([`Statistical finding ${i+1}`, t]));
+  return parts;
+}
+function draw(extra){
+  const box = $('rout'); box.textContent = '';
+  const parts = reportText();
+  if(!parts.length) return box.textContent = 'Run an analysis, business summary or forecast first.';
+  box.append(node('h2', $('rtitle').value || 'Mokel Insight Report'), node('p', `${$('rtype').value} · ${new Date().toLocaleDateString('en-GB')}`));
+  if(extra){ box.append(node('h3', 'Interpretation and recommendations (AI draft, please verify)'), node('p', extra)); }
+  parts.forEach(([h,t]) => box.append(node('h3', h), node('p', t)));
+  if(rows.length){ const t = node('table'); addRow(t, headers, 'th'); rows.slice(0,10).forEach(r => addRow(t, r, 'td')); const w = node('div', undefined, 'scroll'); w.appendChild(t); box.append(node('h3', 'First 10 records'), w); }
+  $('bout').querySelectorAll('svg').forEach(s => box.appendChild(s.cloneNode(true)));
+}
+$('rmake').onclick = () => { draw(); log('Generated a report', 'report'); };
+$('rai').onclick = async () => {
+  const facts = reportText().map(p => p.join(': ')).join('\n').slice(0,1600);
+  if(!facts) return draw();
+  $('rai').disabled = true; $('rai').textContent = 'Writing...';
+  try{
+    const r = await fetch(SUPABASE_URL + '/functions/v1/mokel-bot', {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY},
+      body:JSON.stringify({question:`Write a short executive summary, interpretation and recommendations for a ${$('rtype').value}. Use only these results and invent nothing:\n${facts}`})});
+    const d = await r.json(); if(!d.answer) throw new Error(); draw(d.answer); log('Generated a report with AI summary', 'report');
+  }catch(e){ draw(); $('rout').prepend(node('p', 'The AI summary is unavailable, so this report has results only.')); }
+  $('rai').disabled = false; $('rai').textContent = 'Add AI summary';
+};
+$('rword').onclick = () => {
+  if(!$('rout').querySelector('h2')) return alert('Generate the report first.');
+  const c = $('rout').cloneNode(true); c.querySelectorAll('svg').forEach(s => s.remove());
+  const a = node('a'); a.href = URL.createObjectURL(new Blob([`<html><meta charset="utf-8"><style>p{white-space:pre-wrap}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}</style><body>${c.innerHTML}</body></html>`], {type:'application/msword'}));
+  a.download = 'mokel-report.doc'; a.click();
+};
+
+// ----- Dashboard and uploads -----
+function home(){
+  const h = new Date().getHours(), first = user.split(/[\s@]/)[0];
+  $('hello').textContent = `Good ${h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}, ${first}`;
+  $('welcome2').textContent = `Welcome back, ${first}. Your data intelligence workspace is ready. What would you like to work on today?`;
+  const box = $('recent'); box.textContent = '';
+  activity().forEach(a => { const l = node('a', `${a.text} · ${new Date(a.at).toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short'})}`, 'plan'); l.href = '#' + a.view; l.style.display = 'block'; box.appendChild(l); });
+  if(!box.childElementCount) box.textContent = 'Nothing yet on this device.';
+}
+addEventListener('hashchange', () => { if(user && location.hash === '#dash') home(); });
+const baseEnter = enter;
+enter = name => { baseEnter(name); $('wsmenu').hidden = false; home(); };
+$('aibtn').onclick = e => { e.stopPropagation(); $('chat').hidden = true; $('open').click(); };
+document.querySelectorAll('.up').forEach(inp => inp.onchange = () => pickFile(inp, f => log('Opened dataset ' + f.name, 'prep'), m => alert(m)));
+$('bsample').onclick = () => {
+  const out = ['date,branch,product,revenue,expenditure'];
+  for(let i = 0; i < 24; i++) ['Jos','Abuja'].forEach((b,j) => out.push(`${2025+Math.floor(i/12)}-${String(i%12+1).padStart(2,'0')}-15,${b},${i%2 ? 'Books' : 'Training'},${200000+i*7000+j*30000+(i%5)*9000},${150000+i*4000+(i%3)*8000}`));
+  load(out.join('\n'));
+};
 
 </script>
 <script type="text/python" id="stats">
