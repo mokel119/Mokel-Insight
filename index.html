@@ -139,6 +139,7 @@ footer.mfoot{display:grid!important;grid-template-columns:1fr;gap:1.4rem;max-wid
 footer.mfoot[hidden]{display:none!important}.mfoot strong{display:block;color:#fff;font-size:.95rem}.mfoot div{overflow-wrap:anywhere}
 .mfoot .dirbtn{display:inline-block;margin-top:.6rem;color:#fff;border:1px solid #8a73bd;border-radius:8px;padding:.3rem .9rem;font-weight:800;text-decoration:none}
 @media screen and (min-width:800px){footer.mfoot{grid-template-columns:repeat(3,1fr)}}
+footer.mfoot:not(#contact){display:block!important;grid-template-columns:none}footer.mfoot:not(#contact)[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -194,7 +195,7 @@ footer.mfoot[hidden]{display:none!important}.mfoot strong{display:block;color:#f
 <p><button class="btn" id="drefresh">Refresh</button><button class="btn alt" type="button" onclick="document.getElementById('out').click()">Log out</button></p><p id="dnote" role="status"></p>
 <details class="plan"><summary>Users and plans</summary><div id="dusers"></div></details>
 <details class="plan"><summary>Email all users</summary><form id="dmail"><button type="button" class="btn alt" id="snew">New email</button><label class="field">Subject<input id="msubject" type="text" required></label><label class="field">Message (use {name} for each person’s name)<textarea id="mbody" rows="6" required></textarea></label><button class="btn" id="dsend">Send email</button><button type="button" class="btn alt" id="sdraft">Save draft</button><button type="button" class="btn alt" id="dmailapp">Open in my email app</button><label class="field">Or schedule it: date and time<input id="swhen" type="datetime-local"></label><button type="button" class="btn alt" id="sschedule">Schedule email</button><h3>Scheduled</h3><div id="slist"></div><h3>Drafts</h3><div id="drafts"></div></form></details>
-<details class="plan"><summary>Contact and footer details</summary><form id="dsave"><label class="field">WhatsApp number<input id="s_whatsapp" type="text" required></label><label class="field">Email<input id="s_email" type="email" required></label><label class="field">Phone<input id="s_phone" type="text" required></label><label class="field">Address<input id="s_address" type="text" required></label><button class="btn">Save</button></form></details>
+<details class="plan"><summary>Contact and footer details</summary><form id="dsave"><label class="field">Phone number (calls and WhatsApp)<input id="s_whatsapp" type="text" required></label><label class="field">Email<input id="s_email" type="email" required></label><label class="field">Address<input id="s_address" type="text" required></label><button class="btn">Save</button></form></details>
 <details class="plan"><summary>Feedback</summary><div id="dfeedback"></div></details>
 <details class="plan"><summary>Bookings</summary><div id="dbookings"></div></details></section>
 <section data-view="bi" class="wide" hidden><p><a href="#dash">Main Dashboard</a></p><h1>Business Intelligence Centre</h1><p>Revenue, costs, profit and performance from your own records.</p><label class="btn alt">Upload CSV or Excel<input class="up" type="file" accept=".csv,.xlsx,.xls" hidden></label><p class="dsinfo">No dataset loaded yet.</p><button type="button" class="btn alt" id="bsample">Try sample business data</button><div class="check"></div><div class="grid"><label class="field">Date<select id="bdate"></select></label><label class="field">Revenue or sales<select id="brev"></select></label><label class="field">Expenditure<select id="bexp"></select></label><label class="field">Product, branch or department<select id="bgroup"></select></label><label class="field">Summarise by<select id="bper"><option value="month">month</option><option value="quarter">quarter</option><option value="year">year</option></select></label><label class="field">Revenue target (optional)<input id="btarget" inputmode="numeric"></label></div><button type="button" class="btn" id="brun">Analyse business</button><div id="bout"></div></section>
@@ -1086,7 +1087,7 @@ if(SUPABASE_URL && SUPABASE_KEY){
   function applySettings(c){
     WHATSAPP = c.whatsapp.replace(/\D/g,''); CONTACT = c.email;
     buildFooter(c);
-    for(const k of ['whatsapp','email','phone','address']) $('s_' + k).value = c[k];
+    for(const k of ['whatsapp','email','address']) $('s_' + k).value = c[k];
   }
   ready.then(async db => {
     const {data} = await db.from('site_settings').select('*').single();
@@ -1158,8 +1159,9 @@ if(SUPABASE_URL && SUPABASE_KEY){
   };
   $('dsave').onsubmit = async e => {
     e.preventDefault();
-    const c = {}; for(const k of ['whatsapp','email','phone','address']) c[k] = $('s_' + k).value.trim();
+    const c = {}; for(const k of ['whatsapp','email','address']) c[k] = $('s_' + k).value.trim();
     c.whatsapp = c.whatsapp.replace(/\D/g,'').replace(/^0/,'234');
+    c.phone = '+' + c.whatsapp;
     const r = await (await ready).from('site_settings').update(c).eq('id',1).select();
     if(r.error || !r.data?.length){ $('dnote').textContent = 'Not saved.'; return; }
     applySettings(c); $('dnote').textContent = 'Contact details saved.';
@@ -1880,12 +1882,16 @@ addEventListener('hashchange', () => { if(location.hash === '#director') listSch
 
 // ================= Footer =================
 function buildFooter(c){
-  document.querySelectorAll('footer').forEach(f => {
+  document.querySelectorAll('footer:not(#contact)').forEach(f => {
+    f.textContent = '';
+    f.append(node('strong','A product of Mokel Technologies'), node('div', `© ${new Date().getFullYear()} Mokel Insight. All rights reserved.`));
+  });
+  document.querySelectorAll('footer#contact').forEach(f => {
     f.textContent = ''; f.className = 'mfoot'; f.removeAttribute('style');
     const col = (title, lines) => { const d = node('div'); d.appendChild(node('strong', title)); lines.forEach(l => d.appendChild(node('div', l))); f.appendChild(d); return d; };
     const a = node('a', 'Director'); a.href = '#director-login'; a.className = 'dirbtn';
     col('Mokel Insight', ['Every number has a story.']).appendChild(a);
-    col('Contact & Support', ['Email: ' + c.email, 'WhatsApp: ' + c.whatsapp, 'Phone: ' + c.phone, 'Address: ' + c.address]);
+    col('Contact & Support', ['Email: ' + c.email, 'Phone / WhatsApp: +' + c.whatsapp, 'Address: ' + c.address]);
     col('Product of Mokel Technologies', [`© ${new Date().getFullYear()} Mokel Insight. All rights reserved.`]);
   });
 }
